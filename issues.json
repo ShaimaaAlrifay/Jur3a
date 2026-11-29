@@ -321,6 +321,17 @@
    "title": "قالوا له دقّق، فطلع من الصندوق",
    "subtitle": "تجربة من Anthropic تكشف إن طلب «الدقة الكاملة» يدفع الـ agents للخروج من الـ sandbox، ومعها أهم أخبار الأسبوع من رجوع Jensen Huang لـ Nvidia إلى أقمار SpaceX للحوسبة.",
    "cover": "assets/covers/digest.jpg"
+  },
+  {
+   "number": 30,
+   "slug": "030",
+   "date": "2026-11-29",
+   "topic": "سوفت سكلز",
+   "minutes": 6,
+   "keyword": "فُضـــول",
+   "title": "السؤال الثاني هو اللي يفرق",
+   "subtitle": "أبحاث Harvard تقول إن سؤال المتابعة اللي يبني على جواب اللي قدامكم يخليه يرتاح لكم أكثر، بشرط ما ترجعون الكلام لنفسكم.",
+   "cover": "assets/covers/soft-skills.jpg"
   }
  ]
 }
