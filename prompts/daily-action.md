@@ -15,7 +15,7 @@ STEP 2 — Topic. Topics → cover → sample issue:
 تطوير التطبيقات → apps.jpg → 004
 الصحة البدنية → fitness.jpg → 005
 الصحة النفسية → mental.jpg → 006
-سوفت سكلز → soft-skills.jpg → 007
+المهارات الناعمة → soft-skills.jpg → 007
 التسويق → marketing.jpg → 008
 خلاصة التقنية → digest.jpg → 009 (ONLY on Saturdays: weekly roundup of the past 7 days of tech news and notable articles)
 قصص وأدب عربي → literature.jpg → 010

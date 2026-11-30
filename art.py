@@ -225,7 +225,7 @@ def heritage():
 SCENES = {
     "هندسة البرمجيات": engineering, "ريادة الأعمال": startup, "إدارة المنتجات": product,
     "تطوير التطبيقات": apps, "الصحة البدنية": fitness, "الصحة النفسية": mind,
-    "سوفت سكلز": soft, "التسويق": marketing, "خلاصة التقنية": digest,
+    "المهارات الناعمة": soft, "التسويق": marketing, "خلاصة التقنية": digest,
     "قصص وأدب عربي": literature, "تراث سعودي": heritage,
 }
 
