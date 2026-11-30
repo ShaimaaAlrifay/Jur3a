@@ -160,7 +160,7 @@ def write_extras(data):
   <title>جرعة</title>
   <link>{SITE}/</link>
   <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>نشرة يومية تصلكم الساعة 8 الصبح: فكرة وحدة مركّزة تطبقونها نفس اليوم.</description>
+  <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
 {chr(10).join(entries)}
 </channel>
