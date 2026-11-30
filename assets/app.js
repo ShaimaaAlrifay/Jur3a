@@ -16,6 +16,33 @@
       '<h3>' + esc(i.title) + '</h3><p>' + esc(i.subtitle) + '</p></span></a>';
   }
 
+  // View counts from GoatCounter ("goatcounter" in site.json); empty = no counting and no numbers.
+  // shortcut: one counter request per visible card (max 10 on home), move to a build-time views.json if traffic grows.
+  var gc = '', seen = {};
+  function addViews(path, el) {
+    seen[path] = seen[path] || fetch('https://' + gc + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    seen[path].then(function (j) { if (j && j.count) el.insertAdjacentHTML('beforeend', '<span>' + esc(j.count) + ' مشاهدة</span>'); });
+  }
+  function views() {
+    if (!gc) return;
+    [].forEach.call(document.querySelectorAll('a.card:not([data-v])'), function (a) {
+      a.setAttribute('data-v', '');
+      addViews(new URL(a.href).pathname, a.querySelector('.m'));
+    });
+  }
+  fetch(base + 'site.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (cfg) {
+    gc = (cfg.goatcounter || '').trim();
+    if (!gc) return;
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + gc + '.goatcounter.com/count');
+    document.head.appendChild(s);
+    var meta = document.querySelector('.head .meta');
+    if (meta && body.getAttribute('data-issue')) addViews(location.pathname, meta);
+    views();
+  }).catch(function () {});
+
   fetch(base + 'issues.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) {
     var all = data.issues.slice().sort(function (a, b) { return b.number - a.number; });
 
@@ -52,6 +79,7 @@
             }).join('') + '</span>' +
             '<button type="button" class="pg-arrow" data-p="' + (page + 1) + '"' + (page === pages ? ' disabled' : '') + ' aria-label="الصفحة التالية">التالي ←</button>';
         }
+        views();
         if (scroll) { var top = (filters || list).getBoundingClientRect().top + window.scrollY - 90; window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
       }
       if (pagerEl) pagerEl.addEventListener('click', function (e) {
@@ -87,6 +115,7 @@
       if (more) {
         var others = all.filter(function (i) { return i.number !== cur; }).slice(0, 4);
         more.innerHTML = others.length ? others.map(card).join('') : '<p class="empty">هذا أول عدد. الأعداد الجاية بتظهر هنا.</p>';
+        views();
       }
     }
   }).catch(function () {

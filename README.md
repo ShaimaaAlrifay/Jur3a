@@ -88,4 +88,6 @@ python3 -m http.server 8000    # افتحوا http://localhost:8000
 3. خلاص: كل ما ينشر عدد جديد، الـAction يرسله لكل المشتركين عن طريق Buttondown. ما تحتاجون `EMAIL_TO` بعدها (Gmail يبقى احتياطي إذا شلتوا المفتاح).
 4. المواضيع اللي يختارها المشترك تنحفظ في Buttondown كـ metadata باسم `interests`.
 
+**عدد المشاهدات (GoatCounter):** سووا حساب مجاني في goatcounter.com، وحطوا الـcode حقكم (مثلاً `jur3a` من `jur3a.goatcounter.com`) في `"goatcounter"` داخل `site.json`. بعدها من Settings فعّلوا «Allow adding visitor counts on your website»، عشان يظهر عدد المشاهدات على بطاقة كل عدد وتحت عنوانه. لو القيمة فاضية، ما ينحسب شيء وما يظهر أي رقم.
+
 **الاقتراحات (FormSubmit):** أول اقتراح يوصلكم إيميل تفعيل من FormSubmit؛ فعّلوه، وخذوا الـalias العشوائي من لوحتهم وحطوه في `suggest_formsubmit` عشان إيميلكم ما يظهر في كود الصفحة.
