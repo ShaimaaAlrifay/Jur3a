@@ -7,6 +7,15 @@
   <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #32: آجرة وحدة تطيّح القصر</title>
+    <link>https://jur3a.shhhhh.me/issues/032.html</link>
+    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/032.html</guid>
+    <pubDate>Tue, 01 Dec 2026 05:00:00 +0000</pubDate>
+    <category>قصص وأدب عربي</category>
+    <description>قصة المهندس اللي بنى قصر الخورنق وانرمى من فوقه، ووش تعلّمنا عن الإتقان والتقدير والسر اللي يشيله شخص واحد.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/literature.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #31: زبونكم صار يسأل الذكاء الاصطناعي أول</title>
     <link>https://jur3a.shhhhh.me/issues/031.html</link>
     <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/031.html</guid>
@@ -266,15 +275,6 @@
     <category>إدارة المنتجات</category>
     <description>شجرة الفرص والحلول: كيف تربطين كل ميزة بمشكلة حقيقية، مع قالب جاهز.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/product.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #2: هل شركتكم حية تلقائياً؟</title>
-    <link>https://jur3a.shhhhh.me/issues/002.html</link>
-    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/002.html</guid>
-    <pubDate>Sun, 01 Nov 2026 05:00:00 +0000</pubDate>
-    <category>ريادة الأعمال</category>
-    <description>سؤال Paul Graham اللي يفرق بين شركة تعيش وشركة تنتظر الجولة الجاية، وصفقة HUMAIN وCNTXT.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/startups.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
