@@ -39,7 +39,13 @@ STEP 5 — Writing rules (Arabic, Saudi dialect, warm and smart like Thmanyah / 
 - Sign-off: «نشوفكم بكرة الساعة 8 مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b>»
 
 STEP 6 — Files. Write src/NNN.html. Append to issues.json (keep everything else unchanged, ensure_ascii False, indent 1): {"number":N,"slug":"NNN","date":"TODAY","topic":"…","minutes":M,"keyword":"…","title":"…","subtitle":"plain text","cover":"assets/covers/FILE.jpg"}. Run python3 build.py. Check issues/NNN.html exists, tags balance, no Arabic-Indic digits, no singular-feminine forms.
+Also write src/NNN.ig.txt — the Instagram caption for this issue (plain text, UTF-8). Same voice and rules (Saudi dialect, PLURAL address, Western digits only):
+  line 1: a hook taken from THIS issue's actual content (a surprising fact, number or idea from it — not generic);
+  empty line; 2–3 short lines that each give one concrete takeaway from the issue;
+  empty line; «العدد كامل في الرابط اللي في البايو 🔗»;
+  empty line; exactly 5 hashtags on one line: #جرعة plus 4 Arabic hashtags that fit the topic (no spaces inside a hashtag).
+  Under 900 characters. No links, no @mentions. Do not add the issue number — the publisher appends it.
 
-STEP 7 — Commit only: git add src/NNN.html issues/NNN.html issues.json sitemap.xml feed.xml robots.txt && git commit -m "جرعة #N: TITLE". Do NOT push; the workflow verifies your work and publishes it.
+STEP 7 — Commit only: git add src/NNN.html src/NNN.ig.txt issues/NNN.html issues.json sitemap.xml feed.xml robots.txt && git commit -m "جرعة #N: TITLE". Do NOT push; the workflow verifies your work and publishes it.
 
 STEP 8 — Print a final 3-line Arabic summary: «جرعة #N: TITLE», the topic, and https://jur3a.shhhhh.me/issues/NNN.html.

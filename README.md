@@ -67,6 +67,25 @@ python3 -m http.server 8000    # افتحوا http://localhost:8000
 
 البرومبت الكامل في `prompts/daily-issue.md`. أي وكيل ذكاء اصطناعي (مثل مهمة مجدولة في Claude) يقدر يشغله كل يوم: يقرأ issues.json، يختار الموضوع، يبحث، يكتب `src/NNN.html`، يحدّث issues.json، يشغّل build.py، ويسوي commit + push على main. والباقي (النشر والإيميل) يصير تلقائياً.
 
+## النشر التلقائي في إنستقرام (@jur.3a)
+
+كل يوم بعد ما ينتشر العدد، يشتغل workflow اسمه **Instagram** وينزّل بوست واحد الساعة 8 الصبح بتوقيت الرياض:
+- **الصورة:** 1080×1350 بنفس تصميم «شاركوها كصورة» في الموقع (الغلاف والكلمة والوصف). تنحفظ في `assets/ig/NNN.jpg`.
+- **الكابشن:** يكتبه Claude مع العدد في `src/NNN.ig.txt`. وإذا ما لقاه، يسوي كابشن بسيط من العنوان والوصف. في آخر كل كابشن يكون «جرعة #N»، وبهذا السطر يعرف إن العدد انتشر قبل، فما ينشره مرتين.
+- **النشر:** عن طريق Instagram Graph API الرسمي (graph.facebook.com)، من تطبيق Jur3a Publisher في Meta.
+
+**الإعداد (مرة وحدة):** في GitHub ← Settings ← Secrets and variables ← Actions، أضيفوا:
+- `IG_USER_ID`: رقم حساب إنستقرام (17841436904628702)
+- `IG_ACCESS_TOKEN`: توكن الـ System User اسمه jur3a-publisher. تولّدونه من Meta Business Settings ← System users ← Generate token، بصلاحيات instagram_basic و instagram_content_publish و pages_show_list و pages_read_engagement و business_management، ومدته Never. هذا التوكن ما ينتهي، إلا إذا ألغيتوه أو تغيّرت صلاحيات الحساب.
+
+**تجربة بدون نشر:** Actions ← Instagram ← Run workflow، وفعّلوا `dry_run`. يتأكد من التوكن ويسوي الصورة والكابشن ويحطهم في Artifacts، وما ينشر شيء.
+
+**إعادة النشر لو فشل:** Actions ← Instagram ← Run workflow، وفعّلوا `now`. وإذا تبون عدد معيّن، اكتبوا رقمه في `slug` (مثل 032).
+
+**لو فشل:** يوصلكم إيميل «⚠️ جرعة: فشل نشر إنستقرام» فيه رابط السجل. الموقع والإيميل ما يتأثرون أبدًا. وإذا كان الخطأ رقمه 190، معناه التوكن انلغى، فولّدوا توكن جديد وحدّثوا السر.
+
+**إيقافه:** Actions ← Instagram ← «…» ← Disable workflow. أو احذفوا السر `IG_ACCESS_TOKEN`، وبكذا يتخطّاه بهدوء.
+
 ## الهوية
 
 - الألوان: أسود وأبيض ورقي + أحمر `#B3261E` من صور الأغلفة (الداكن `#E5604F`). كلها tokens في أول style.css.
