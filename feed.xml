@@ -7,6 +7,15 @@
   <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #33: السدو: بيت من خيوط</title>
+    <link>https://jur3a.shhhhh.me/issues/033.html</link>
+    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/033.html</guid>
+    <pubDate>Wed, 02 Dec 2026 05:00:00 +0000</pubDate>
+    <category>تراث سعودي</category>
+    <description>كيف صار نسيج المرأة البدوية اللي ينبني منه بيت الشعر تراث عالمي، وليش رجع لقائمة اليونسكو بشريك جديد.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #32: آجرة وحدة تطيّح القصر</title>
     <link>https://jur3a.shhhhh.me/issues/032.html</link>
     <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/032.html</guid>
@@ -266,15 +275,6 @@
     <category>تطوير التطبيقات</category>
     <description>مهلة Google Play انتهت، وMaterial وCupertino طلعوا من الـ SDK. قائمة فحص قبل التحديث الجاي.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/apps.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #3: وقّفي القفز من الهدف للميزة</title>
-    <link>https://jur3a.shhhhh.me/issues/003.html</link>
-    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/003.html</guid>
-    <pubDate>Mon, 02 Nov 2026 05:00:00 +0000</pubDate>
-    <category>إدارة المنتجات</category>
-    <description>شجرة الفرص والحلول: كيف تربطين كل ميزة بمشكلة حقيقية، مع قالب جاهز.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/product.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
