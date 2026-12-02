@@ -1,0 +1,133 @@
+    <div class="block">
+      <p class="opener">صباح الخير ☕ لو الـ <span class="en">agent</span> عندكم ينجح 3 مرات من كل 4، وش احتمال إنه ينجح 3 مرات ورا بعض؟ الجواب حوالي 42% بس. وهذا بالضبط ليش Gartner حطت «القياس» في قلب اتجاهات هندسة البرمجيات الجديدة.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>Gartner أعلنت 6 اتجاهات لهندسة البرمجيات، ومنها إن 70% من الفرق بتشتغل بأسلوب <span class="en">Eval-Driven Development</span> في 2028، بعد ما كانت أقل من 20% في 2026.</li>
+          <li>الفكرة: تكتبون اختبار يقيس «وش يعني النجاح» قبل ما تعدلون الـ <span class="en">prompt</span> أو الإعدادات، مثل ما سوينا مع الـ <span class="en">TDD</span>.</li>
+          <li>اليوم: مجلد <code>evals</code> فيه 20 مهمة من أخطاء حقيقية، وسكربت يشغّل كل وحدة 3 مرات.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>الحكاية</h2>
+      <p>في 18 نوفمبر، وفي مؤتمر Gartner IT Symposium/Xpo في مدينة كوتشي بالهند، أعلنت Gartner ستة اتجاهات تقول إنها بتشكّل هندسة البرمجيات من 2026 وطالع. وقسّمتها لمحورين: الذكاء الاصطناعي داخل دورة تطوير البرمجيات، ودورة تطوير خاصة بتطبيقات الذكاء الاصطناعي نفسها.</p>
+      <div class="stack">
+        <div class="ring"><span class="k">AI-Native</span><div>منصات تطوير مبنية على الذكاء الاصطناعي، من أدوات الـ <span class="en">vibe coding</span> إلى <span class="en">agents</span> يديرها مطورين محترفين.<small>التوقع: 40% من تطبيقات المؤسسات في 2030 بتنبني عليها، بعد ما كانت 2% في 2025.</small></div></div>
+        <div class="ring"><span class="k">Harness</span><div>تجهيز الـ <span class="en">agent</span> بالسياق والمعايير والضوابط اللي يحتاجها عشان يخلص المهمة صح.<small>التوقع: الجهات اللي عندها هالبنية بيكون عندها أخطاء بعد النشر أقل بـ 60% في 2028. وGartner تقول إنها بتأثر على الجودة أكثر من اختيار النموذج نفسه.</small></div></div>
+        <div class="ring"><span class="k">Sandbox</span><div>تشغيل الـ <span class="en">coding agents</span> في بيئات معزولة تحد من الخطر الأمني.<small>من 10% من المؤسسات في 2026 إلى 70% في 2030.</small></div></div>
+        <div class="ring"><span class="k">Local AI</span><div>تشغيل النماذج على بنية الجهة نفسها بدل الاعتماد على <span class="en">APIs</span> المزوّد.<small>60% من الجهات الخاضعة للتنظيم بتنقل أحمالها محلياً بحلول 2028.</small></div></div>
+        <div class="ring"><span class="k">Evals</span><div>اختبارات مخصصة لكل مهمة تقيس الدقة والأمان والثقة قبل وبعد أي تغيير.<small>من أقل من 20% من الفرق في 2026 إلى 70% في 2028.</small></div></div>
+        <div class="ring"><span class="k">FDE</span><div>مهندسين يشتغلون عند العميل نفسه عشان يوصلون حلول الذكاء الاصطناعي للإنتاج.<small>من حوالي 10% اليوم إلى أكثر من 70% من مزودي خدمات الذكاء الاصطناعي في 2028.</small></div></div>
+      </div>
+
+      <h3>طيب وش يعني <span class="en">Eval-Driven</span> فعلياً؟</h3>
+      <p>الفكرة قريبة من الـ <span class="en">TDD</span>: قبل ما تغيّرون الـ <span class="en">prompt</span> أو ملف الـ <span class="en">AGENTS.md</span> أو النموذج، تحددون بالضبط وش يعني «نجح». ودليل Anthropic الهندسي عن الـ <span class="en">evals</span> يعطي بداية عملية: ابدأوا بـ 20 إلى 50 مهمة بسيطة مأخوذة من أخطاء صارت فعلاً. ما تحتاجون آلاف، لأن التغييرات في البداية تكون آثارها كبيرة وواضحة.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>نوع المقيّم</th><th>قوته</th><th>ضعفه</th></tr></thead>
+          <tbody>
+            <tr><td>كود (اختبار، مطابقة، فحص)</td><td>سريع، رخيص، نفس النتيجة كل مرة</td><td>هش، وما يفهم التفاصيل الدقيقة</td></tr>
+            <tr><td>نموذج يقيّم بـ rubric</td><td>مرن ويتوسع بسهولة</td><td>نتيجته تتغير، ويحتاج معايرة</td></tr>
+            <tr><td>بشر</td><td>المرجع الذهبي</td><td>غالي وبطيء، ويُستخدم للمعايرة</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>والدليل يفرق بين نوعين: <b>اختبارات قدرة</b> تبدأ بنسبة نجاح منخفضة وتعطيكم هدف تطاردونه، و<b>اختبارات تراجع</b> لازم تكون قريبة من 100% عشان تتأكدون إن التحسين الجديد ما كسر شي قديم. ولما اختبار القدرة يوصل لنسبة عالية، «يتخرج» وينضم لاختبارات التراجع.</p>
+      <p>وهنا ترجع حكاية الافتتاحية: <span class="en">pass@k</span> يعني نجح مرة وحدة على الأقل من k محاولات، و<span class="en">pass^k</span> يعني نجح في كل المحاولات. لو نسبة النجاح 75%، فـ <span class="en">pass^3</span> تساوي 0.75 × 0.75 × 0.75، يعني تقريباً 42%. والـ <span class="en">agent</span> اللي يكلم العملاء محتاج الثاني، مو الأول.</p>
+
+      <h3>الوجه الثاني للعملة</h3>
+      <p>القياس بدون حكم يصير إزعاج. في 23 نوفمبر، Phillip Lougher، مسؤول صيانة نظام الملفات <span class="en">Squashfs</span> في Linux، رد على مراجعة سلسلة من 23 <span class="en">patch</span> كتبها لإصلاح ملاحظات طلعتها أدوات ذكاء اصطناعي. اعترف إن وحدة من الملاحظات كانت خطأ حقيقي، لكنه اشتكى إن هالأدوات تلقى عيوب باستمرار بدون سياق يفرق بين المهم وغير المهم، وأحياناً تتناقض، وقال إنه قريب يتنحى عن صيانة المشروع.</p>
+      <blockquote>الـ eval الزين يقيس اللي يهم المستخدم، مو كل شي يقدر النموذج يلاحظه.</blockquote>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>طبّقوها اليوم</h2>
+      <p>سووا أول مجموعة <span class="en">evals</span> لمشروع واحد. كل مهمة مجلد فيه وصف المهمة اللي تعطونها للـ <span class="en">agent</span>، وسكربت تحقق يرجع 0 إذا نجحت:</p>
+<pre>evals/
+  001-null-date-crash/
+    task.md     # the exact request you gave the agent
+    check.sh    # exit 0 = pass (tests, grep, curl...)
+
+# run each task 3 times on a clean tree
+for t in evals/*/; do
+  ok=0
+  for i in 1 2 3; do
+    git checkout -q -- . &amp;&amp; git clean -fdq -e evals
+    $AGENT "$(cat "$t/task.md")" &gt;/dev/null 2&gt;&amp;1   # your agent CLI
+    bash "$t/check.sh" &amp;&amp; ok=$((ok+1))
+  done
+  echo "$ok/3  $t"
+done</pre>
+      <ol class="clean">
+        <li>اختاروا 20 مهمة من أخطاء صارت فعلاً: بق صلّحتوه، أو طلب فشل فيه الـ <span class="en">agent</span> قبل.</li>
+        <li>المهمة اللي تطلع 3/3 تنضم لاختبارات التراجع، واللي أقل منها هي هدفكم الجاي.</li>
+        <li>قبل أي تعديل على الـ <span class="en">prompt</span> أو النموذج، شغّلوا المجموعة وقارنوا الأرقام قبل وبعد.</li>
+      </ol>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>على السريع</h2>
+      <div class="bites">
+        <div class="bite"><span class="tag">أمن</span><p><b>شيلوا الـ # من الرابط.</b> من 1 فبراير 2027، GitHub بترفض طلبات <span class="en">OAuth</span> اللي فيها <span class="en">redirect URI</span> يحتوي على <span class="en">fragment</span>، لأنه مو جزء من المواصفة وممكن يُستغل لاعتراض الرمز. افحصوا روابط الرجوع في تطبيقاتكم من الحين.</p></div>
+        <div class="bite"><span class="tag">Python</span><p><b>ty وصل 1.0.</b> مدقق الأنواع من Astral المكتوب بـ Rust صار مستقر. في ترحيل داخلي عند OpenAI، كان أسرع 24 مرة (الوسيط) واستهلك ذاكرة أقل بـ 73% في الذروة.</p></div>
+        <div class="bite"><span class="tag">Linux</span><p><b>مراجعة بالذكاء الاصطناعي، لها ثمن.</b> مراجعة Andrew Morton لسلسلة <span class="en">Squashfs</span> كانت بمساعدة نموذج ذكاء اصطناعي، ولقت خطأ حقيقي يسبب <span class="en">page fault</span> لما يتفعّل الـ <span class="en">dynamic debug</span>، وانحل.</p></div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>رقم اليوم</h2>
+      <div class="bignum">
+        <span class="n">42%</span>
+        <p>احتمال إن <span class="en">agent</span> نسبة نجاحه 75% ينجح في 3 محاولات ورا بعض (0.75³). المثال من دليل Anthropic عن الـ <span class="en">evals</span>، ويوضح ليش «نجح مرة» ما تكفي لما الثبات هو المطلوب.</p>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>أداة اليوم: <span class="en">ty</span></h2>
+      <p>إذا تشتغلون بـ Python، الأنواع هي أرخص <span class="en">eval</span> عندكم: تمسك أخطاء كثيرة من الـ <span class="en">agent</span> قبل حتى ما تشغّلون الاختبارات. حسب Astral، كان <span class="en">ty</span> الأسرع في 16 من 18 مشروع مفتوح المصدر جربوه، وتحميلاته على PyPI قفزت من 1.7 مليون في أكتوبر 2025 إلى 49.6 مليون في أكتوبر 2026.</p>
+<pre>uv tool install ty@latest
+ty check src/          # type-check the project
+ty check --fix         # apply safe automatic fixes</pre>
+      <p><a href="https://astral.sh/blog/ty-1.0">astral.sh/blog/ty-1.0</a></p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>سؤال اليوم</h2>
+      <p class="question">لو بكرة غيّرتوا النموذج اللي يشتغل عليه الـ <span class="en">agent</span> عندكم، كيف بتعرفون إنه صار أحسن أو أسوأ؟ وهل عندكم جواب غير «حسّينا إنه أحسن»؟</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block sources">
+      <h2>المصادر</h2>
+      <ol>
+        <li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-18-gartner-identifies-the-top-strategic-technology-trends-in-software-engineering-for-2026-and-beyond">Gartner: Top strategic trends in software engineering for 2026 and beyond</a></li>
+        <li><a href="https://techedgeai.com/?p=44064">TechEdge AI: Gartner reveals 6 software engineering trends for 2026</a></li>
+        <li><a href="https://www.architectureandgovernance.com/applications-technology/beyond-the-coding-agent-gartner-identifies-six-trends-that-could-rewrite-software-engineering/">Architecture &amp; Governance: Beyond the coding agent</a></li>
+        <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic Engineering: Demystifying evals for AI agents</a></li>
+        <li><a href="https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html">LKML: Squashfs patch series review discussion</a></li>
+        <li><a href="https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/">GitHub Changelog: Deprecating redirect URI fragments</a></li>
+        <li><a href="https://astral.sh/blog/ty-1.0">Astral: ty 1.0</a></li>
+      </ol>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <div class="tags"><span>هندسة البرمجيات</span><span>AI Agents</span><span>Evals</span><span>Python</span></div>
+      <p class="signoff">نشوفكم بكرة الساعة 8 مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>

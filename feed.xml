@@ -7,6 +7,15 @@
   <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #34: قيسوه قبل ما تثقون فيه</title>
+    <link>https://jur3a.shhhhh.me/issues/034.html</link>
+    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/034.html</guid>
+    <pubDate>Thu, 03 Dec 2026 05:00:00 +0000</pubDate>
+    <category>هندسة البرمجيات</category>
+    <description>Gartner تتوقع إن 70% من فرق البرمجة بتشتغل بالـ evals خلال سنتين، وهذا كيف تبدأون فيها اليوم بعشرين مهمة بس.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/engineering.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #33: السدو: بيت من خيوط</title>
     <link>https://jur3a.shhhhh.me/issues/033.html</link>
     <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/033.html</guid>
@@ -266,15 +275,6 @@
     <category>الصحة البدنية</category>
     <description>دراسة تابعت 147 ألف شخص 30 سنة لقت النقطة المثالية لتمارين المقاومة. وهذي خطتكم.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #4: Android 16 صار إلزامي، وFlutter يفصل التصميم</title>
-    <link>https://jur3a.shhhhh.me/issues/004.html</link>
-    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/004.html</guid>
-    <pubDate>Tue, 03 Nov 2026 05:00:00 +0000</pubDate>
-    <category>تطوير التطبيقات</category>
-    <description>مهلة Google Play انتهت، وMaterial وCupertino طلعوا من الـ SDK. قائمة فحص قبل التحديث الجاي.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/apps.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
