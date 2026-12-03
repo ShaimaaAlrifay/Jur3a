@@ -376,6 +376,17 @@
    "title": "قيسوه قبل ما تثقون فيه",
    "subtitle": "Gartner تتوقع إن 70% من فرق البرمجة بتشتغل بالـ evals خلال سنتين، وهذا كيف تبدأون فيها اليوم بعشرين مهمة بس.",
    "cover": "assets/covers/engineering.jpg"
+  },
+  {
+   "number": 35,
+   "slug": "035",
+   "date": "2026-12-04",
+   "topic": "ريادة الأعمال",
+   "minutes": 6,
+   "keyword": "غِيـــاب",
+   "title": "مين بيزعل لو اختفيتوا؟",
+   "subtitle": "سؤال واحد من Sean Ellis، وقصة Superhuman اللي رفعت نتيجتها من 22% إلى 58%، عشان تعرفون هل منتجكم لقى سوقه فعلاً.",
+   "cover": "assets/covers/startups.jpg"
   }
  ]
 }

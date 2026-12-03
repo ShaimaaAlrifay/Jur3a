@@ -7,6 +7,15 @@
   <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #35: مين بيزعل لو اختفيتوا؟</title>
+    <link>https://jur3a.shhhhh.me/issues/035.html</link>
+    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/035.html</guid>
+    <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+    <category>ريادة الأعمال</category>
+    <description>سؤال واحد من Sean Ellis، وقصة Superhuman اللي رفعت نتيجتها من 22% إلى 58%، عشان تعرفون هل منتجكم لقى سوقه فعلاً.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/startups.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #34: قيسوه قبل ما تثقون فيه</title>
     <link>https://jur3a.shhhhh.me/issues/034.html</link>
     <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/034.html</guid>
@@ -266,15 +275,6 @@
     <category>الصحة النفسية</category>
     <description>تقنية تأجيل القلق: ليش تشتغل، وكيف تطبقونها اليوم، ووش يقول البحث عنها.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/mental.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #5: ساعتين حديد بالأسبوع تكفي</title>
-    <link>https://jur3a.shhhhh.me/issues/005.html</link>
-    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/005.html</guid>
-    <pubDate>Wed, 04 Nov 2026 05:00:00 +0000</pubDate>
-    <category>الصحة البدنية</category>
-    <description>دراسة تابعت 147 ألف شخص 30 سنة لقت النقطة المثالية لتمارين المقاومة. وهذي خطتكم.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
