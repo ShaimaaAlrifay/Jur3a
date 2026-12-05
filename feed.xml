@@ -7,6 +7,15 @@
   <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #36: أسبوع المساءلة</title>
+    <link>https://jur3a.shhhhh.me/issues/036.html</link>
+    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/036.html</guid>
+    <pubDate>Sat, 05 Dec 2026 05:00:00 +0000</pubDate>
+    <category>خلاصة التقنية</category>
+    <description>رئيس Nvidia قضى 15 ساعة قدّام الكونغرس وشركته تلوم إدارتها في ملف رسمي، وClaude يدخل مراكز بيانات الشركات، وجولات بالمليارات لشركات الـ agents.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #35: مين بيزعل لو اختفيتوا؟</title>
     <link>https://jur3a.shhhhh.me/issues/035.html</link>
     <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/035.html</guid>
@@ -266,15 +275,6 @@
     <category>المهارات الناعمة</category>
     <description>نموذج SBI: الموقف، والسلوك، والأثر. مع جمل جاهزة وموقف من الشغل.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/soft-skills.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #6: حطوا للقلق موعد</title>
-    <link>https://jur3a.shhhhh.me/issues/006.html</link>
-    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/006.html</guid>
-    <pubDate>Thu, 05 Nov 2026 05:00:00 +0000</pubDate>
-    <category>الصحة النفسية</category>
-    <description>تقنية تأجيل القلق: ليش تشتغل، وكيف تطبقونها اليوم، ووش يقول البحث عنها.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/mental.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
