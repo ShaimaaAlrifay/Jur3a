@@ -7,6 +7,15 @@
   <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #37: سؤالين يرتبون ميزاتكم</title>
+    <link>https://jur3a.shhhhh.me/issues/037.html</link>
+    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/037.html</guid>
+    <pubDate>Sun, 06 Dec 2026 05:00:00 +0000</pubDate>
+    <category>إدارة المنتجات</category>
+    <description>نموذج Kano يفرّق بين الميزة اللي لازم تكون، والميزة اللي تبهج عملاءكم، والميزة اللي ما تفرق معهم، بسؤالين بس لكل ميزة.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/product.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #36: أسبوع المساءلة</title>
     <link>https://jur3a.shhhhh.me/issues/036.html</link>
     <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/036.html</guid>
@@ -266,15 +275,6 @@
     <category>التسويق</category>
     <description>حملة Dead Duo تحت المجهر، وكيف تجهزين للجمعة البيضاء في عصر محركات الإجابة.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/marketing.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #7: فيدباك ما يجرح وما يضيع</title>
-    <link>https://jur3a.shhhhh.me/issues/007.html</link>
-    <guid isPermaLink="true">https://jur3a.shhhhh.me/issues/007.html</guid>
-    <pubDate>Fri, 06 Nov 2026 05:00:00 +0000</pubDate>
-    <category>المهارات الناعمة</category>
-    <description>نموذج SBI: الموقف، والسلوك، والأثر. مع جمل جاهزة وموقف من الشغل.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/soft-skills.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
