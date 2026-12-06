@@ -2,7 +2,7 @@
 
 ## الإعداد (مرة وحدة)
 من الريبو: Settings ← Secrets and variables ← Actions
-- **Secrets:** `INSTAGRAM_ACCESS_TOKEN` (توكن الـ System User) و `INSTAGRAM_USER_ID` (`17841436904628702`).
+- **Secrets:** يستخدم `IG_ACCESS_TOKEN` و `IG_USER_ID` الموجودة (حق نشر الأعداد). أو حطوا `INSTAGRAM_ACCESS_TOKEN` و `INSTAGRAM_USER_ID` إذا تبون توكن مختلف.
 - **Variables (اختياري):** `IMAGE_BASE_URL` = `https://jur3a.shhhhh.me/`. إذا ما انضاف، تنسحب الصور من `raw.githubusercontent.com`.
 
 ## إضافة بوست

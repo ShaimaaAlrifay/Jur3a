@@ -10,4 +10,4 @@ You are producing today's issue of «جرعة», a public Arabic daily newslette
 5. Writing rules: Saudi dialect; plural address (تقدرون/طبّقوها/يومكم), never singular feminine; English tech terms in <span class="en">; Western digits 0-9 only; opener «صباح الخير ☕» + الزبدة box with 3 bullets; one practical action; one question; المصادر with real links; < 10 min; one short quote max per source; cover keyword with tatweel (e.g. مَصنـــع); sign-off «نشوفكم بكرة الساعة 8 مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b>».
 6. Write src/NNN.html, append the entry to issues.json (number, slug, date, topic, minutes, keyword, title, subtitle, cover), run `python3 build.py`, check the HTML is well-formed.
 7. `git add src issues issues.json && git commit -m "جرعة #N: TITLE" && git push origin main`.
-8. Final message: «جرعة #N: TITLE» + topic + one-line teaser + link to SITE_URL/issues/NNN.html.
+8. Final message: «جرعة #N: TITLE» + topic + one-line teaser + link to SITE_URL/issues/NNN.
