@@ -9,7 +9,7 @@
   function n(x) { return nf.format(x); }
   function d(s) { var p = s.split('-'); return df.format(new Date(+p[0], +p[1] - 1, +p[2])); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function href(i) { return base + 'issues/' + i.slug + '.html'; }
+  function href(i) { return base + 'issues/' + i.slug; }
   function card(i) {
     return '<a class="card" href="' + href(i) + '"><span class="badge"' + (i.cover ? ' style="background-image:url(' + base + i.cover + ')"' : '') + '><span>' + n(i.number) + '</span></span><span class="txt">' +
       '<span class="m"><b>' + esc(i.topic) + '</b><span>' + d(i.date) + '</span><span>' + n(i.minutes) + ' دقائق</span></span>' +
@@ -19,7 +19,10 @@
   // View counts from GoatCounter ("goatcounter" in site.json); empty = no counting and no numbers.
   // shortcut: one counter request per visible card (max 10 on home), move to a build-time views.json if traffic grows.
   var gc = '', seen = {};
+  // Clean links (/issues/001) and old ones (/issues/001.html) count as one page, keyed on the old path so earlier counts stay.
+  function key(p) { return p.replace(/\/index\.html$/, '/').replace(/(\/issues\/[^\/.]+)$/, '$1.html'); }
   function addViews(path, el) {
+    path = key(path);
     seen[path] = seen[path] || fetch('https://' + gc + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     seen[path].then(function (j) { if (j && j.count) el.insertAdjacentHTML('beforeend', '<span>' + esc(j.count) + ' مشاهدة</span>'); });
@@ -34,6 +37,7 @@
   fetch(base + 'site.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (cfg) {
     gc = (cfg.goatcounter || '').trim();
     if (!gc) return;
+    window.goatcounter = { path: function (p) { return key(p.split('?')[0]); } };
     var s = document.createElement('script');
     s.async = true; s.src = 'https://gc.zgo.at/count.js';
     s.setAttribute('data-goatcounter', 'https://' + gc + '.goatcounter.com/count');

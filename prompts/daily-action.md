@@ -48,4 +48,4 @@ Also write src/NNN.ig.txt — the Instagram caption for this issue (plain text, 
 
 STEP 7 — Commit only: git add src/NNN.html src/NNN.ig.txt issues/NNN.html issues.json sitemap.xml feed.xml robots.txt && git commit -m "جرعة #N: TITLE". Do NOT push; the workflow verifies your work and publishes it.
 
-STEP 8 — Print a final 3-line Arabic summary: «جرعة #N: TITLE», the topic, and https://jur3a.shhhhh.me/issues/NNN.html.
+STEP 8 — Print a final 3-line Arabic summary: «جرعة #N: TITLE», the topic, and https://jur3a.shhhhh.me/issues/NNN.

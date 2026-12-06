@@ -53,8 +53,8 @@ TPL = """<!DOCTYPE html>
 </head>
 <body data-base="../" data-issue="{number}">
 <header class="topbar"><div class="topbar-in">
-  <a class="logo" href="../index.html">جرعة<i>.</i></a>
-  <nav class="nav"><a href="../index.html">كل الأعداد</a></nav>
+  <a class="logo" href="../">جرعة<i>.</i></a>
+  <nav class="nav"><a href="../">كل الأعداد</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -81,7 +81,7 @@ TPL = """<!DOCTYPE html>
 <h2 class="section-title">أعداد سابقة</h2>
 <div class="cards more" id="more"><p class="empty">جاري التحميل…</p></div>
 </main>
-<footer class="foot"><span>جرعة · تُرسل كل صباح</span><a href="../index.html">كل الأعداد</a><span><a href="https://www.instagram.com/jur.3a/" target="_blank" rel="noopener">انستقرام</a> · <a href="mailto:jur3a.me@gmail.com" dir="ltr">jur3a.me@gmail.com</a></span></footer>
+<footer class="foot"><span>جرعة · تُرسل كل صباح</span><a href="../">كل الأعداد</a><span><a href="https://www.instagram.com/jur.3a/" target="_blank" rel="noopener">انستقرام</a> · <a href="mailto:jur3a.me@gmail.com" dir="ltr">jur3a.me@gmail.com</a></span></footer>
 <script src="../assets/app.js"></script>
 <script src="../assets/forms.js"></script>
 <script src="../assets/share.js"></script>
@@ -123,7 +123,7 @@ def main():
         body = open(src, encoding="utf-8").read().rstrip()
         html = TPL.format(num=ar(i["number"]), number=i["number"], title=i["title"], topic=i["topic"],
                           subtitle_html=i.get("subtitle_html", i["subtitle"]), date=ardate(i["date"]),
-                          minutes=ar(i["minutes"]), body=transform(body), art=art(i["topic"]), keyword=i.get("keyword", i["topic"]), cover=i["cover"], forms=FORMS, desc=esc(i["subtitle"]), url=f'{SITE}/issues/{i["slug"]}.html', og=f'{SITE}/{i["cover"]}', iso=i["date"])
+                          minutes=ar(i["minutes"]), body=transform(body), art=art(i["topic"]), keyword=i.get("keyword", i["topic"]), cover=i["cover"], forms=FORMS, desc=esc(i["subtitle"]), url=f'{SITE}/issues/{i["slug"]}', og=f'{SITE}/{i["cover"]}', iso=i["date"])
         open(os.path.join(ROOT, "issues", f"{i['slug']}.html"), "w", encoding="utf-8").write(html)
         print("built", i["slug"])
     write_extras(data)
@@ -135,7 +135,7 @@ def write_extras(data):
         return
     items = sorted(data["issues"], key=lambda x: x["number"], reverse=True)
     urls = [f"  <url><loc>{SITE}/</loc><changefreq>daily</changefreq></url>"]
-    urls += [f"  <url><loc>{SITE}/issues/{i['slug']}.html</loc><lastmod>{i['date']}</lastmod></url>" for i in items]
+    urls += [f"  <url><loc>{SITE}/issues/{i['slug']}</loc><lastmod>{i['date']}</lastmod></url>" for i in items]
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
@@ -144,11 +144,11 @@ def write_extras(data):
         return dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
     entries = []
     for i in items[:30]:
-        link = f"{SITE}/issues/{i['slug']}.html"
+        link = f"{SITE}/issues/{i['slug']}"
         entries.append(f"""  <item>
     <title>{esc(f"جرعة #{i['number']}: {i['title']}")}</title>
     <link>{link}</link>
-    <guid isPermaLink="true">{link}</guid>
+    <guid isPermaLink="false">{link}.html</guid>
     <pubDate>{rfc(i['date'])}</pubDate>
     <category>{esc(i['topic'])}</category>
     <description>{esc(i['subtitle'])}</description>

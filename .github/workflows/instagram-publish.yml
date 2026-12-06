@@ -1,0 +1,56 @@
+# Publishes due posts in posts/*.yml to Instagram, then moves them to posts/published/.
+# Secrets: INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_USER_ID · optional variable IMAGE_BASE_URL
+name: Instagram publish
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      post_file:
+        description: "Publish this file now (e.g. posts/my-post.yml); empty = all due posts"
+        required: false
+        default: ""
+      dry_run:
+        description: "Print what would be published, publish nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml
+
+      - name: Publish
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN || secrets.IG_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID || secrets.IG_USER_ID }}
+          IMAGE_BASE_URL: ${{ vars.IMAGE_BASE_URL }}
+          POST_FILE: ${{ inputs.post_file }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: python scripts/publish.py
+
+      # always(): posts that did publish must be committed even if another one failed, or they'd be posted twice.
+      - name: Commit published posts
+        if: always() && inputs.dry_run != true
+        run: |
+          git add -A posts
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "انستقرام: نقل البوستات المنشورة"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1

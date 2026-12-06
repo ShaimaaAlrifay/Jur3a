@@ -21,7 +21,7 @@ def build():
     data = json.load(open(os.path.join(ROOT, "issues.json"), encoding="utf-8"))
     i = max(data["issues"], key=lambda x: x["number"])
     site = os.environ["SITE_URL"].rstrip("/")
-    link = f"{site}/issues/{i['slug']}.html"
+    link = f"{site}/issues/{i['slug']}"
     cover = f"{site}/{i['cover']}" if i.get("cover") else ""
     img = f'<a href="{link}"><img src="{cover}" alt="" style="width:100%;border-radius:12px;display:block"></a>' if cover else ""
     html = f"""<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:600px;margin:auto;color:#111">
