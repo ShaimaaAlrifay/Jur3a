@@ -15,7 +15,9 @@ assets/style.css      الهوية كاملة (ألوان، خطوط، مكون�
 assets/app.js         يرسم الأرشيف والتنقل بين الأعداد من issues.json
 assets/fonts/         الخطوط (Amiri, Readex Pro, Noto Naskh Arabic) مستضافة محلياً
 assets/covers/        صورة هيدر لكل موضوع
-scripts/notify.py     يرسل إيميل بآخر عدد عبر Resend
+scripts/notify.py     يرسل آخر جرعة كاملة بالإيميل (Buttondown، وGmail احتياط)
+scripts/email_render.py  يحوّل src/NNN.html لإيميل كامل
+scripts/check_voice.py   يفحص إن المخاطبة بالجمع
 .github/workflows/    يشغّل notify.py تلقائياً عند نزول عدد جديد
 prompts/daily-issue.md  البرومبت اللي يكتب العدد اليومي (للأتمتة)
 ```
@@ -62,6 +64,19 @@ python3 -m http.server 8000    # افتحوا http://localhost:8000
 
 ### الطريقة 2: من دومينكم (Resend)
 سجلوا في resend.com، وثّقوا الدومين، وحطوا `RESEND_API_KEY` كـ secret و`EMAIL_FROM` = `جرعة <hello@yourdomain.com>` كـ variable، مع `EMAIL_TO` و`SITE_URL`. لو `SMTP_USER` موجود، يستخدم Gmail أولاً.
+
+### الإيميل الكامل (مصدر واحد)
+الإيميل يحمل الجرعة كاملة، مو بس العنوان والرابط. `scripts/email_render.py` يقرأ نفس `src/NNN.html` اللي يبني منه `build.py` صفحة الموقع، ويحوّل كل مكوّن (الخطوات، الجداول، الأشرطة، الشجرة…) لشكل تقرأه برامج الإيميل (جداول وستايل مضمّن). يعني أي تعديل على الجرعة يوصل للموقع والإيميل مع بعض.
+
+- **معاينة بدون إرسال:** `DRY_RUN=1 python3 scripts/notify.py` (أو `ISSUE=037` لجرعة معيّنة). يكتب `email-preview/NNN.html` و`NNN.txt` ويطبع «DRY RUN, nothing sent».
+- **إيميل تجريبي لكم بس:** Actions ← Email new issue ← Run workflow، واكتبوا إيميلكم في `test_to` (ورقم الجرعة في `issue` لو تبون غير آخر وحدة). يوصل نسخة وحدة عن طريق Gmail وعنوانها يبدأ بـ «[تجربة]»، وما يلمس Buttondown ولا المشتركين.
+- عنوان الإيميل يبقى «جرعة #N: العنوان» بالضبط، لأن Buttondown يعتمد عليه عشان ما يرسل نفس الجرعة مرتين.
+
+## صيغة المخاطبة
+
+القرّاء رجال ونساء، فالمخاطبة دايماً بالجمع: تقدرون، جرّبوا، خلّوا، وقتكم، يومكم. بدون مؤنث (تقدرين، جرّبي، يومكِ، أنتِ) وبدون مفرد (تقدر، جرّب، وقتك، لك). الاقتباسات والشعر داخل `<blockquote>` مستثناة.
+
+`python3 scripts/check_voice.py 038` يفحص جرعة وحدة، و`--all` يفحص كل الجرعات: النص في src، وكابشن انستقرام، والعنوان والوصف والكلمة في issues.json. لو لقى شي يطلع بالكلمات ويوقف. الـ workflow اليومي يشغّله قبل النشر، فأي جرعة فيها مؤنث أو مفرد ما تنتشر ويوصلكم إيميل الفشل. و`build.py` يطبع تحذير بس.
 
 ## أتمتة كتابة العدد اليومي
 

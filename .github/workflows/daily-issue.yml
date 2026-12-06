@@ -127,6 +127,9 @@ jobs:
           p = P(); p.feed(s); assert p.err == 0 and not p.st, "unbalanced HTML in the issue body"
           print("OK:", i["number"], i["topic"], "|", i["title"])
           PY
+          # plural address only (readers are men and women): no feminine, no singular
+          SLUG=$(python3 -c "import json,os; print([i['slug'] for i in json.load(open('issues.json'))['issues'] if i['date']==os.environ['TODAY']][0])")
+          python3 scripts/check_voice.py "$SLUG"
 
       - name: Save the test issue
         if: steps.pre.outputs.go == 'true' && inputs.dry_run == true

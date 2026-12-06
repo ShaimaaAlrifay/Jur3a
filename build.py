@@ -3,6 +3,9 @@
 import html as html_mod
 import json, os, datetime, re
 from art import art
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts"))
+from check_voice import problems as voice_problems  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 AR = str.maketrans("", "")
@@ -27,20 +30,29 @@ TPL = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جرعة #{num}: {title}</title>
+<title>جرعة #{num}: {title_e}</title>
 <meta name="description" content="{desc}">
+<meta name="author" content="جرعة">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="جرعة">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="جرعة #{num}: {title}">
+<meta property="og:title" content="جرعة #{num}: {title_e}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1500">
 <meta property="og:image:height" content="1000">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="{alt}">
 <meta property="article:published_time" content="{iso}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="article:section" content="{topic_e}">
+{article_tags}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جرعة #{num}: {title_e}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{og}">
+<meta name="twitter:image:alt" content="{alt}">
+<script type="application/ld+json">{jsonld}</script>
 <meta name="theme-color" content="#111111">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -54,7 +66,7 @@ TPL = """<!DOCTYPE html>
 <body data-base="../" data-issue="{number}">
 <header class="topbar"><div class="topbar-in">
   <a class="logo" href="../">جرعة<i>.</i></a>
-  <nav class="nav"><a href="../">كل الأعداد</a></nav>
+  <nav class="nav"><a href="../">كل الأعداد</a><a class="nav-sub" href="#subscribe">اشتركوا</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -121,11 +133,23 @@ def main():
         if not os.path.exists(src):
             continue
         body = open(src, encoding="utf-8").read().rstrip()
+        tags = re.findall(r"<span>(.*?)</span>", (re.search(r'<div class="tags">(.*?)</div>', body, re.S) or [None, ""])[1])
+        tags = [html_mod.unescape(re.sub(r"<[^>]+>", "", t)).strip() for t in tags]
+        url, og, iso = f'{SITE}/issues/{i["slug"]}', f'{SITE}/{i["cover"]}', f'{i["date"]}T08:00:00+03:00'
+        ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": f'جرعة #{i["number"]}: {i["title"]}',
+              "description": i["subtitle"], "image": og, "url": url, "mainEntityOfPage": url, "datePublished": iso, "inLanguage": "ar",
+              "articleSection": i["topic"], "keywords": ", ".join(tags), "timeRequired": f'PT{i["minutes"]}M',
+              "publisher": {"@type": "Organization", "name": "جرعة", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon-192.png"}}}
         html = TPL.format(num=ar(i["number"]), number=i["number"], title=i["title"], topic=i["topic"],
+                          title_e=esc(i["title"]), topic_e=esc(i["topic"]), alt=esc(f'غلاف جرعة #{i["number"]}: {i["title"]}'),
+                          article_tags="".join(f'<meta property="article:tag" content="{esc(t)}">\n' for t in tags),
+                          jsonld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
                           subtitle_html=i.get("subtitle_html", i["subtitle"]), date=ardate(i["date"]),
-                          minutes=ar(i["minutes"]), body=transform(body), art=art(i["topic"]), keyword=i.get("keyword", i["topic"]), cover=i["cover"], forms=FORMS, desc=esc(i["subtitle"]), url=f'{SITE}/issues/{i["slug"]}', og=f'{SITE}/{i["cover"]}', iso=i["date"])
+                          minutes=ar(i["minutes"]), body=transform(body), art=art(i["topic"]), keyword=i.get("keyword", i["topic"]), cover=i["cover"], forms=FORMS, desc=esc(i["subtitle"]), url=url, og=og, iso=iso)
         open(os.path.join(ROOT, "issues", f"{i['slug']}.html"), "w", encoding="utf-8").write(html)
         print("built", i["slug"])
+        for p in voice_problems(i):  # warning only; the daily workflow is what blocks publishing
+            print("  ⚠️ صيغة المخاطبة:", p)
     write_extras(data)
 
 
@@ -160,7 +184,7 @@ def write_extras(data):
   <title>جرعة</title>
   <link>{SITE}/</link>
   <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
+  <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
 {chr(10).join(entries)}
 </channel>

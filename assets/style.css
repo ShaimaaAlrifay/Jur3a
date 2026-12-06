@@ -67,6 +67,9 @@ pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;b
 .nav{display:flex;gap:6px}
 .nav a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
 .nav a:hover{border-color:var(--accent);color:var(--accent)}
+.nav a.nav-sub{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.nav a.nav-sub:hover{background:transparent;color:var(--accent)}
+.nav a[hidden]{display:none}
 
 .wrap{max-width:720px;margin:0 auto;padding:28px 16px 64px}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}

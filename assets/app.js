@@ -124,6 +124,6 @@
     }
   }).catch(function () {
     var list = document.getElementById('issue-list');
-    if (list) list.innerHTML = '<p class="empty">ما قدرت أحمّل قائمة الأعداد. حدّثي الصفحة.</p>';
+    if (list) list.innerHTML = '<p class="empty">ما قدرت أحمّل قائمة الأعداد. حدّثوا الصفحة.</p>';
   });
 })();

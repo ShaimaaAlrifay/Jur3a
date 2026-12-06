@@ -7,7 +7,7 @@
    "topic": "هندسة البرمجيات",
    "minutes": 7,
    "title": "من كتابة الكود إلى بناء المصنع",
-   "subtitle": "ليش الكل صار يتكلم عن Software Factories، ووش يعني هذا لشغلك كمهندسين.",
+   "subtitle": "ليش الكل صار يتكلم عن Software Factories، ووش يعني هذا لشغلكم كمهندسين.",
    "keyword": "مَصنـــع",
    "cover": "assets/covers/engineering.jpg"
   },
@@ -29,9 +29,9 @@
    "date": "2026-11-02",
    "topic": "إدارة المنتجات",
    "minutes": 6,
-   "title": "وقّفي القفز من الهدف للميزة",
-   "subtitle": "شجرة الفرص والحلول: كيف تربطين كل ميزة بمشكلة حقيقية، مع قالب جاهز.",
-   "subtitle_html": "شجرة الفرص والحلول (<span class=\"en\">Opportunity Solution Tree</span>): كيف تربطين كل ميزة بمشكلة حقيقية، مع قالب جاهز.",
+   "title": "وقّفوا القفز من الهدف للميزة",
+   "subtitle": "شجرة الفرص والحلول: كيف تربطون كل ميزة بمشكلة حقيقية، مع قالب جاهز.",
+   "subtitle_html": "شجرة الفرص والحلول (<span class=\"en\">Opportunity Solution Tree</span>): كيف تربطون كل ميزة بمشكلة حقيقية، مع قالب جاهز.",
    "keyword": "شَجـــرة",
    "cover": "assets/covers/product.jpg"
   },
@@ -87,7 +87,7 @@
    "topic": "التسويق",
    "minutes": 6,
    "title": "لما ماتت البومة وعاش البراند",
-   "subtitle": "حملة Dead Duo تحت المجهر، وكيف تجهزين للجمعة البيضاء في عصر محركات الإجابة.",
+   "subtitle": "حملة Dead Duo تحت المجهر، وكيف تجهزون للجمعة البيضاء في عصر محركات الإجابة.",
    "keyword": "ضَجّـــة",
    "cover": "assets/covers/marketing.jpg"
   },

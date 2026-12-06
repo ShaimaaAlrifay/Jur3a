@@ -8,18 +8,25 @@
   fetch(base + 'site.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (cfg) {
     var bd = (cfg.buttondown_username || '').trim();
     var fs = (cfg.suggest_formsubmit || '').trim();
+    var navSub = document.querySelector('.nav-sub');
+    if (navSub && !bd) navSub.hidden = true;
 
     if (bd) {
       var sub = document.getElementById('subscribe');
       var f = sub.querySelector('form');
       f.action = 'https://buttondown.com/api/emails/embed-subscribe/' + encodeURIComponent(bd);
       sub.hidden = false;
+      if (navSub) navSub.addEventListener('click', function (e) {
+        e.preventDefault();
+        sub.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        f.querySelector('input[type=email]').focus({ preventScroll: true });
+      });
       // Native POST to Buttondown in a new tab (form has target="_blank"), so Buttondown can show
       // its CAPTCHA / error page instead of the request failing silently behind a no-cors fetch.
       f.addEventListener('submit', function () {
         var inp = f.querySelector('.join-interests');
         if (inp) inp.value = inp.value.replace(/\s+/g, ' ').trim().slice(0, 200);
-        done(f, 'كمّل الاشتراك في الصفحة اللي انفتحت، وبعدها راجع بريدك وأكّد (ولو ما لقيت الرسالة شيّك على Spam).', true);
+        done(f, 'كمّلوا الاشتراك في الصفحة اللي انفتحت، وبعدها راجعوا بريدكم وأكّدوا (ولو ما لقيتوا الرسالة شيّكوا على Spam).', true);
         setTimeout(function () { f.reset(); }, 500);
       });
     }

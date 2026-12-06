@@ -27,7 +27,7 @@ STEP 3 — Template. Read src/<sample>.html for that topic AND the latest src fi
 STEP 4 — Research properly. You MUST actually call WebSearch and WebFetch (at least 4 web calls in total, ideally 6–15) and open the pages you cite; writing from memory is not allowed and the workflow rejects issues without web research. If WebSearch/WebFetch are unavailable or refused, stop and print «⚠️ جرعة: فشل النشر — أدوات البحث غير متاحة». Genuinely new and useful: recent news/studies/releases/articles for news-driven topics; for evergreen topics pick a NEW subject not in earlier titles of issues.json. Verify every number, date, name and quote against a page you actually opened. Literature: public-domain classical Arabic texts only, retold in your own words, at most one short quote. Heritage: official/encyclopedic sources (saudipedia.com, moc.gov.sa, UNESCO). Health: cite the study, state limitations, keep the disclaimer note. Never invent facts; if you cannot verify a detail, leave it out.
 
 STEP 5 — Writing rules (Arabic, Saudi dialect, warm and smart like Thmanyah / Morning Brew):
-- PLURAL address to the public (تقدرون، طبّقوها، نشوفكم، يومكم). Never singular/feminine address.
+- PLURAL address to the public: readers are men AND women, so always the plural (تقدرون، طبّقوها، جرّبوا، نشوفكم، يومكم، وقتكم). Never feminine (تقدرين، جرّبي، خلّي، يومكِ، أنتِ) and never singular (تقدر، جرّب، وقتك، لك، عندك), including in the title, subtitle, keyword and the Instagram caption. Quotes inside <blockquote> are exempt.
 - English technical terms inside <span class="en">…</span>.
 - ALL digits Western 0-9, never ٠-٩.
 - Opener «صباح الخير ☕» (🌿 for mental health) + 1–2 hooky lines, then the «الزبدة» tldr box with 3 bullets.
@@ -38,7 +38,7 @@ STEP 5 — Writing rules (Arabic, Saudi dialect, warm and smart like Thmanyah / 
 - Short punchy title; one-sentence subtitle (it is also the page description and link preview, so make it a complete, appealing sentence).
 - Sign-off: «نشوفكم بكرة الساعة 8 مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b>»
 
-STEP 6 — Files. Write src/NNN.html. Append to issues.json (keep everything else unchanged, ensure_ascii False, indent 1): {"number":N,"slug":"NNN","date":"TODAY","topic":"…","minutes":M,"keyword":"…","title":"…","subtitle":"plain text","cover":"assets/covers/FILE.jpg"}. Run python3 build.py. Check issues/NNN.html exists, tags balance, no Arabic-Indic digits, no singular-feminine forms.
+STEP 6 — Files. Write src/NNN.html. Append to issues.json (keep everything else unchanged, ensure_ascii False, indent 1): {"number":N,"slug":"NNN","date":"TODAY","topic":"…","minutes":M,"keyword":"…","title":"…","subtitle":"plain text","cover":"assets/covers/FILE.jpg"}. Run python3 build.py. Then run python3 scripts/check_voice.py NNN and fix every word it lists (the workflow refuses to publish otherwise). Check issues/NNN.html exists, tags balance, no Arabic-Indic digits.
 Also write src/NNN.ig.txt — the Instagram caption for this issue (plain text, UTF-8). Same voice and rules (Saudi dialect, PLURAL address, Western digits only):
   line 1: a hook taken from THIS issue's actual content (a surprising fact, number or idea from it — not generic);
   empty line; 2–3 short lines that each give one concrete takeaway from the issue;
