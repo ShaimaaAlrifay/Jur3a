@@ -36,7 +36,7 @@ STEP 5 — Writing rules (Arabic, Saudi dialect, warm and smart like Thmanyah / 
 - Copyright: paraphrase; at most one quote under 15 words per source; no lyrics.
 - One strong Arabic cover keyword with tatweel (e.g. مَصنـــع، قـــوّة، شَبَكـــة).
 - Short punchy title; one-sentence subtitle (it is also the page description and link preview, so make it a complete, appealing sentence).
-- Sign-off: «نشوفكم بكرة الساعة 8 مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b>»
+- Sign-off: «نشوفكم بكرة مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b>»
 
 STEP 6 — Files. Write src/NNN.html. Append to issues.json (keep everything else unchanged, ensure_ascii False, indent 1): {"number":N,"slug":"NNN","date":"TODAY","topic":"…","minutes":M,"keyword":"…","title":"…","subtitle":"plain text","cover":"assets/covers/FILE.jpg"}. Run python3 build.py. Then run python3 scripts/check_voice.py NNN and fix every word it lists (the workflow refuses to publish otherwise). Check issues/NNN.html exists, tags balance, no Arabic-Indic digits.
 Also write src/NNN.ig.txt — the Instagram caption for this issue (plain text, UTF-8). Same voice and rules (Saudi dialect, PLURAL address, Western digits only):

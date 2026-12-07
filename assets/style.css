@@ -67,9 +67,6 @@ pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;b
 .nav{display:flex;gap:6px}
 .nav a{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
 .nav a:hover{border-color:var(--accent);color:var(--accent)}
-.nav a.nav-sub{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.nav a.nav-sub:hover{background:transparent;color:var(--accent)}
-.nav a[hidden]{display:none}
 
 .wrap{max-width:720px;margin:0 auto;padding:28px 16px 64px}
 .sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -281,7 +278,13 @@ blockquote{margin:0;padding:14px 18px;border-right:3px solid var(--accent);backg
   .meter .row{grid-template-columns:1fr;gap:4px}
 }
 
-.foot{max-width:720px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot{max-width:720px;margin:0 auto 40px;padding:28px 20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot .logo{font-size:24px}
+.foot-brand p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.foot-social{display:flex;gap:8px}
+.foot-social a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink);background:var(--paper);transition:color .15s,border-color .15s}
+.foot-social a:hover,.foot-social a:focus-visible{color:var(--accent);border-color:var(--accent)}
+.foot-social svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 @media (max-width:540px){
   body{font-size:15px}

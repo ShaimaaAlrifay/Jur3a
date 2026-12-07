@@ -21,11 +21,12 @@
   var gc = '', seen = {};
   // Clean links (/issues/001) and old ones (/issues/001.html) count as one page, keyed on the old path so earlier counts stay.
   function key(p) { return p.replace(/\/index\.html$/, '/').replace(/(\/issues\/[^\/.]+)$/, '$1.html'); }
+  function viewsLabel(c) { return c === 1 ? 'مشاهدة وحدة' : c === 2 ? 'مشاهدتين' : c <= 10 ? c + ' مشاهدات' : c + ' مشاهدة'; }
   function addViews(path, el) {
     path = key(path);
     seen[path] = seen[path] || fetch('https://' + gc + '.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    seen[path].then(function (j) { if (j && j.count) el.insertAdjacentHTML('beforeend', '<span>' + esc(j.count) + ' مشاهدة</span>'); });
+    seen[path].then(function (j) { var c = j ? +String(j.count).replace(/\D/g, '') : 0; if (c) el.insertAdjacentHTML('beforeend', '<span>' + viewsLabel(c) + '</span>'); });
   }
   function views() {
     if (!gc) return;
@@ -113,7 +114,7 @@
       if (pager) {
         pager.innerHTML =
           (prev ? '<a href="' + href(prev) + '"><small>→ العدد السابق</small>' + esc(prev.title) + '</a>' : '<span><small>→ العدد السابق</small>هذا أول عدد</span>') +
-          (next ? '<a class="next" href="' + href(next) + '"><small>العدد التالي ←</small>' + esc(next.title) + '</a>' : '<span class="next"><small>العدد التالي ←</small>بكرة الساعة 8 الصبح</span>');
+          (next ? '<a class="next" href="' + href(next) + '"><small>العدد التالي ←</small>' + esc(next.title) + '</a>' : '<span class="next"><small>العدد التالي ←</small>بكرة الصبح</span>');
       }
       var more = document.getElementById('more');
       if (more) {

@@ -18,7 +18,7 @@ assets/covers/        صورة هيدر لكل موضوع
 scripts/notify.py     يرسل آخر جرعة كاملة بالإيميل (Buttondown، وGmail احتياط)
 scripts/email_render.py  يحوّل src/NNN.html لإيميل كامل
 scripts/check_voice.py   يفحص إن المخاطبة بالجمع
-.github/workflows/    يشغّل notify.py تلقائياً عند نزول عدد جديد
+.github/workflows/    daily-issue.yml ينشر العدد ويرسله؛ notify.yml للإرسال اليدوي بس (الدمج ما يرسل شي)
 prompts/daily-issue.md  البرومبت اللي يكتب العدد اليومي (للأتمتة)
 ```
 
