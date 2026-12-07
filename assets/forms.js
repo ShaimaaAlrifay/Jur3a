@@ -19,7 +19,7 @@
       f.addEventListener('submit', function () {
         var inp = f.querySelector('.join-interests');
         if (inp) inp.value = inp.value.replace(/\s+/g, ' ').trim().slice(0, 200);
-        done(f, 'كمّل الاشتراك في الصفحة اللي انفتحت، وبعدها راجع بريدك وأكّد (ولو ما لقيت الرسالة شيّك على Spam).', true);
+        done(f, 'كمّلوا الاشتراك في الصفحة اللي انفتحت، وبعدها راجعوا بريدكم وأكّدوا (ولو ما لقيتوا الرسالة شيّكوا على Spam).', true);
         setTimeout(function () { f.reset(); }, 500);
       });
     }

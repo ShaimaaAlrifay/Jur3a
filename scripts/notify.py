@@ -8,51 +8,45 @@ Two ways to send (pick one):
 
 Always set:
   EMAIL_TO  comma-separated recipients (sent as BCC, so they don't see each other)
-  SITE_URL  public site URL without trailing slash
+  SITE_URL  public site URL without trailing slash (default: site_url in site.json)
+
+The email is the full issue, rendered by scripts/email_render.py from the same src/NNN.html as the site.
+  ISSUE=NNN       email this issue instead of the latest
+  DRY_RUN=1       write email-preview/NNN.html + .txt and send nothing
+  TEST_TO=addr    send one copy, subject «[تجربة] …», to this address only via Gmail (never Buttondown/subscribers)
 """
 import datetime, json, os, smtplib, sys, urllib.request, urllib.error
 from email.message import EmailMessage
 from email.utils import formataddr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from email_render import pick, render_issue, site_url, write_preview  # noqa: E402
 
 
 def build():
-    data = json.load(open(os.path.join(ROOT, "issues.json"), encoding="utf-8"))
-    i = max(data["issues"], key=lambda x: x["number"])
-    site = os.environ["SITE_URL"].rstrip("/")
-    link = f"{site}/issues/{i['slug']}"
-    cover = f"{site}/{i['cover']}" if i.get("cover") else ""
-    img = f'<a href="{link}"><img src="{cover}" alt="" style="width:100%;border-radius:12px;display:block"></a>' if cover else ""
-    html = f"""<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:600px;margin:auto;color:#111">
-  {img}
-  <p style="color:#E5604F;font-weight:bold;margin:18px 0 4px">جرعة #{i['number']} · {i['topic']}</p>
-  <h1 style="font-size:24px;margin:0 0 8px">{i['title']}</h1>
-  <p style="font-size:16px;line-height:1.8;color:#444">{i['subtitle']}</p>
-  <p><a href="{link}" style="display:inline-block;background:#111;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">اقرأوا العدد ({i['minutes']} دقائق)</a></p>
-  <p style="font-size:12px;color:#888">جرعة · كل صباح الساعة 8 · <a href="{site}/" style="color:#888">كل الأعداد</a></p>
-</div>"""
-    text = f"جرعة #{i['number']}: {i['title']}\n{i['subtitle']}\n{link}"
-    return f"جرعة #{i['number']}: {i['title']}", html, text
+    issue = pick(os.environ.get("ISSUE", "").strip())
+    return issue, *render_issue(issue, site_url())
 
 
 def recipients():
     return [e.strip() for e in os.environ["EMAIL_TO"].split(",") if e.strip()]
 
 
-def send_gmail(subject, html, text):
+def send_gmail(subject, html, text, to=None):
     user = os.environ["SMTP_USER"]
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = formataddr(("جرعة", user))
-    msg["To"] = user
-    msg["Bcc"] = ", ".join(recipients())
+    msg["To"] = to or user
+    if not to:
+        msg["Bcc"] = ", ".join(recipients())
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
     with smtplib.SMTP_SSL(os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", "465"))) as s:
         s.login(user, os.environ["SMTP_PASSWORD"])
         s.send_message(msg)
-    print("sent via SMTP to", len(recipients()), "recipient(s)")
+    print("sent via SMTP to", to or f"{len(recipients())} recipient(s)")
 
 
 def send_resend(subject, html, text):
@@ -103,16 +97,24 @@ def send_buttondown(subject, html, text):
 
 
 def main():
+    issue, subject, html, text = build()
+    if os.environ.get("DRY_RUN") in ("1", "true"):
+        for f in write_preview(issue, subject, html, text):
+            print("wrote", os.path.relpath(f, ROOT))
+        print(f"subject: {subject} · {len(html.encode()) // 1024} KB")
+        print("DRY RUN, nothing sent")
+        return
+    test_to = os.environ.get("TEST_TO", "").strip()
+    if test_to:
+        if not (os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASSWORD")):
+            sys.exit("TEST_TO needs SMTP_USER and SMTP_PASSWORD (Gmail); the test never goes through Buttondown.")
+        send_gmail("[تجربة] " + subject, html, text, to=test_to)
+        return
     # Only email an issue on the day it is published, so edits to older issues never resend anything.
-    try:
-        latest = max(json.load(open("issues.json", encoding="utf-8"))["issues"], key=lambda i: i["number"])
-        riyadh_today = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).date().isoformat()
-        if latest["date"] != riyadh_today and not os.environ.get("FORCE_SEND"):
-            print(f"Latest issue #{latest['number']} is dated {latest['date']}, not today ({riyadh_today}); not emailing.")
-            return
-    except FileNotFoundError:
-        pass
-    subject, html, text = build()
+    riyadh_today = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).date().isoformat()
+    if issue["date"] != riyadh_today and not os.environ.get("FORCE_SEND"):
+        print(f"Issue #{issue['number']} is dated {issue['date']}, not today ({riyadh_today}); not emailing.")
+        return
     if os.environ.get("BUTTONDOWN_API_KEY"):
         try:
             send_buttondown(subject, html, text)

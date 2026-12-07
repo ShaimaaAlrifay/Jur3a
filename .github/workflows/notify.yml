@@ -1,4 +1,5 @@
-# Emails the latest issue whenever issues.json changes on main.
+# Emails an issue on demand only (Actions → Email new issue → Run workflow).
+# The daily email is sent by daily-issue.yml, so a push or a PR merge never emails anyone.
 # GitHub → Settings → Secrets and variables → Actions
 # Buttondown (recommended — subscribers sign up on the site): secret BUTTONDOWN_API_KEY · variable SITE_URL
 # Gmail:  secret SMTP_PASSWORD (Gmail App Password) · variables SMTP_USER, EMAIL_TO, SITE_URL
@@ -6,10 +7,16 @@
 name: Email new issue
 
 on:
-  push:
-    branches: [main]
-    paths: [issues.json]
   workflow_dispatch:
+    inputs:
+      test_to:
+        description: "Test: send ONE copy to this email only (via Gmail, never to subscribers)"
+        required: false
+        default: ""
+      issue:
+        description: "Issue number, e.g. 037 (empty = latest)"
+        required: false
+        default: ""
 
 jobs:
   notify:
@@ -17,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Wait for the site deploy to finish
+        if: ${{ !inputs.test_to }}
         run: sleep 90
       - name: Send email
         env:
@@ -27,4 +35,6 @@ jobs:
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           EMAIL_TO: ${{ vars.EMAIL_TO }}
           SITE_URL: ${{ vars.SITE_URL }}
+          TEST_TO: ${{ inputs.test_to }}
+          ISSUE: ${{ inputs.issue }}
         run: python3 scripts/notify.py
