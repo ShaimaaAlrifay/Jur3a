@@ -7,6 +7,15 @@
   <description>نشرة عربية يومية: كل صباح فكرة وحدة تستاهل وقتك، تقرأها في دقايق وتطلع منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #38: CocoaPods قفّل الباب</title>
+    <link>https://jur3a.shhhhh.me/issues/038</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/038.html</guid>
+    <pubDate>Mon, 07 Dec 2026 05:00:00 +0000</pubDate>
+    <category>تطوير التطبيقات</category>
+    <description>من 2 ديسمبر ما عاد CocoaPods يستقبل أي نسخة جديدة، وهذا اللي يعنيه لتطبيقات iOS وFlutter وReact Native وكيف تنتقلون لـ Swift Package Manager بهدوء.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/apps.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #37: سؤالين يرتبون ميزاتكم</title>
     <link>https://jur3a.shhhhh.me/issues/037</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/037.html</guid>
@@ -266,15 +275,6 @@
     <category>خلاصة التقنية</category>
     <description>عدد خاص: أهم أخبار التقنية في أسبوع، من أمن الـ agents لاستحواذات Git لـ Python بدون JIT.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #8: لما ماتت البومة وعاش البراند</title>
-    <link>https://jur3a.shhhhh.me/issues/008</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/008.html</guid>
-    <pubDate>Sat, 07 Nov 2026 05:00:00 +0000</pubDate>
-    <category>التسويق</category>
-    <description>حملة Dead Duo تحت المجهر، وكيف تجهزين للجمعة البيضاء في عصر محركات الإجابة.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/marketing.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

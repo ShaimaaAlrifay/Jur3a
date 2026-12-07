@@ -409,6 +409,17 @@
    "title": "سؤالين يرتبون ميزاتكم",
    "subtitle": "نموذج Kano يفرّق بين الميزة اللي لازم تكون، والميزة اللي تبهج عملاءكم، والميزة اللي ما تفرق معهم، بسؤالين بس لكل ميزة.",
    "cover": "assets/covers/product.jpg"
+  },
+  {
+   "number": 38,
+   "slug": "038",
+   "date": "2026-12-07",
+   "topic": "تطوير التطبيقات",
+   "minutes": 6,
+   "keyword": "قُفـــل",
+   "title": "CocoaPods قفّل الباب",
+   "subtitle": "من 2 ديسمبر ما عاد CocoaPods يستقبل أي نسخة جديدة، وهذا اللي يعنيه لتطبيقات iOS وFlutter وReact Native وكيف تنتقلون لـ Swift Package Manager بهدوء.",
+   "cover": "assets/covers/apps.jpg"
   }
  ]
 }

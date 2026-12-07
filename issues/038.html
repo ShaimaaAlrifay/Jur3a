@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جرعة #38: CocoaPods قفّل الباب</title>
+<meta name="description" content="من 2 ديسمبر ما عاد CocoaPods يستقبل أي نسخة جديدة، وهذا اللي يعنيه لتطبيقات iOS وFlutter وReact Native وكيف تنتقلون لـ Swift Package Manager بهدوء.">
+<link rel="canonical" href="https://jur3a.shhhhh.me/issues/038">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="جرعة">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="جرعة #38: CocoaPods قفّل الباب">
+<meta property="og:description" content="من 2 ديسمبر ما عاد CocoaPods يستقبل أي نسخة جديدة، وهذا اللي يعنيه لتطبيقات iOS وFlutter وReact Native وكيف تنتقلون لـ Swift Package Manager بهدوء.">
+<meta property="og:url" content="https://jur3a.shhhhh.me/issues/038">
+<meta property="og:image" content="https://jur3a.shhhhh.me/assets/covers/apps.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="1000">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="جرعة" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-base="../" data-issue="38">
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="../">جرعة<i>.</i></a>
+  <nav class="nav"><a href="../">كل الأعداد</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="sheet">
+  <div class="cover photo">
+    <img class="cover-img" src="../assets/covers/apps.jpg" alt="" width="1500" height="1000">
+    <div class="cover-in">
+      <div class="cover-top"><span><b>جرعة</b>العدد 38</span><span>الإثنين 7 ديسمبر 2026</span></div>
+      <p class="keyword" aria-hidden="true">قُفـــل</p>
+      <div class="cover-bot"><span class="chip">تطوير التطبيقات</span><span class="n">#38</span></div>
+    </div>
+  </div>
+  <header class="head">
+    <h1>CocoaPods قفّل الباب</h1>
+    <p class="sub">من 2 ديسمبر ما عاد CocoaPods يستقبل أي نسخة جديدة، وهذا اللي يعنيه لتطبيقات iOS وFlutter وReact Native وكيف تنتقلون لـ Swift Package Manager بهدوء.</p>
+    <div class="meta"><span>الإثنين 7 ديسمبر 2026</span><span>6 دقائق قراءة</span></div>
+  </header>
+  <div class="body">
+    <div class="block">
+      <p class="opener">صباح الخير ☕ الأربعاء اللي فات، 2 ديسمبر، قفّل CocoaPods بابه للأبد. ما انكسر شي في مشاريعكم، و<code>pod install</code> لسا شغال. بس من هاليوم، أي تحديث جديد لمكتباتكم بيجيكم من مكان ثاني.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>الـ <span class="en">trunk</span> حق CocoaPods صار <span class="en">read-only</span> للأبد: ما فيه مكتبات ولا نسخ جديدة، والقديمة باقية.</li>
+          <li>Firebase وOpenTelemetry وغيرهم صاروا ينزلون تحديثاتهم على <span class="en">Swift Package Manager</span> بس.</li>
+          <li>Flutter جاهز من 3.44، وReact Native عنده <span class="en">preview</span> من 0.87. اليوم: كيف تعرفون وين أنتم وتنتقلون.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">وش صار؟</span><span class="ms" aria-hidden="true">info</span></h2>
+      <p>في نوفمبر 2024 أعلن Orta Therox، من فريق CocoaPods، إن الـ <span class="en">trunk</span> (السجل المركزي اللي تنرفع عليه ملفات الـ <span class="en">Podspec</span>) بيتحول لقراءة فقط. والخطة مشت مثل ما انكتبت: إيميلات للمطورين على مرحلتين، وتجربة في 2 لين 6 نوفمبر رفضت فيها كل الـ <span class="en">Podspecs</span> الجديدة عشان تنكشف أنظمة الأتمتة اللي بتتأثر، وبعدها في 2 ديسمبر 2026 صار الإغلاق نهائي.</p>
+      <p><b>وش باقي؟</b> مستودع الـ <span class="en">Specs</span> والـ <span class="en">CDN</span> مستمرين طالما GitHub وjsDelivr شغالين، والفريق يقول إن الهدف إن كل البنايات الحالية تبقى تشتغل. والمشاريع اللي عندها مستودع <span class="en">specs</span> خاص فيها أو مكتبات منسوخة داخل المشروع ما تتأثر.</p>
+      <p><b>وش وقف؟</b> أي مكتبة جديدة أو نسخة جديدة من مكتبة موجودة. يعني آخر نسخة على الـ <span class="en">trunk</span> اليوم هي آخر نسخة بتوصلكم من هالطريق، حتى لو طلع فيها إصلاح أمني بكرة.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">الأرقام</span><span class="ms" aria-hidden="true">star</span></h2>
+      <div class="bites">
+        <div class="bite"><span class="tag">📅 2 ديسمبر</span><p>يوم الإغلاق النهائي، بعد إعلان نشره الفريق في 30 نوفمبر 2024.</p></div>
+        <div class="bite"><span class="tag">🧪 5 أيام</span><p>مدة التجربة من 2 لين 6 نوفمبر، رُفض فيها أي <span class="en">Podspec</span> جديد عشان تبان المشاكل بدري.</p></div>
+        <div class="bite"><span class="tag">🔥 Firebase 12</span><p>آخر إصدار رئيسي من Firebase على CocoaPods. وقفوا النشر هناك من أكتوبر 2026.</p></div>
+        <div class="bite"><span class="tag">🐦 Flutter 3.44</span><p>من هالإصدار صار <span class="en">Swift Package Manager</span> هو الافتراضي في Flutter.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">وين أنتم بالضبط؟</span><span class="ms" aria-hidden="true">place</span></h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>iOS أصلي</th><th>Flutter</th><th>React Native</th></tr></thead>
+          <tbody>
+          <tr><td>دعم <span class="en">SPM</span></td><td>جزء من Xcode</td><td>افتراضي من 3.44</td><td><span class="en">preview</span> اختياري من 0.87</td></tr>
+          <tr><td>لو مكتبة ما تدعمه؟</td><td>تبقى على CocoaPods أو تنضاف يدوي</td><td>Flutter يرجع لـ CocoaPods لها تلقائياً</td><td>لازم كل مكتبة يكون فيها <code>Package.swift</code></td></tr>
+          <tr><td>الخطوة الحين</td><td>انقلوا المكتبات وحدة وحدة</td><td>تأكدوا إن كل الـ <span class="en">plugins</span> تدعمه، وبعدها شيلوا الـ <code>Podfile</code></td><td>جربوه على فرع منفصل، وراقبوا المكتبات الناقصة</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>وفي Flutter 3.50 (نزل 11 نوفمبر) صار يطلع لكم تحذير لو الـ <span class="en">SPM</span> مطفي. والتوثيق الرسمي يقول بوضوح إن إمكانية إطفائه ما بتبقى للأبد.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">قبل وبعد</span><span class="ms" aria-hidden="true">compare_arrows</span></h2>
+      <p>في Flutter، لما تتأكدون إن كل الـ <span class="en">plugins</span> تدعم <span class="en">SPM</span>، هذي خطوات شيل CocoaPods حسب التوثيق الرسمي:</p>
+<pre># لو كنتوا مطفينه من قبل
+flutter config --enable-swift-package-manager
+
+# شيل CocoaPods من مشروع iOS
+cd ios && pod deintegrate && cd ..
+rm -rf ios/Podfile ios/Podfile.lock ios/Pods ios/.symlinks
+
+# بعدها شيلوا سطور #include اللي تشير لـ Pods
+# من ios/Flutter/Debug.xcconfig و Release.xcconfig
+flutter clean && flutter pub get && flutter run</pre>
+      <p>وفي React Native 0.87 وأحدث، من داخل مجلد <code>ios</code>:</p>
+<pre>npx react-native spm add --deintegrate
+# وللرجوع لو صارت مشكلة:
+npx react-native spm deinit   # ثم رجّعوا الـ Podfile و pod install</pre>
+      <p>ملاحظة: مشاريع React Native على <span class="en">SPM</span> ما فيها <code>.xcworkspace</code>، فافتحوا الـ <code>.xcodeproj</code> مباشرة.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">قائمة الفحص هالأسبوع</span><span class="ms" aria-hidden="true">checklist</span></h2>
+      <ul class="check">
+        <li><span><b>الجرد:</b> افتحوا <code>Podfile.lock</code> واكتبوا كل مكتبة تجي من الـ <span class="en">trunk</span>، وجنبها: هل عندها <code>Package.swift</code>؟</span></li>
+        <li><span><b>الـ SDKs الحساسة أول:</b> الدفع والتحليلات والإشعارات والمراقبة. هذي اللي تحتاج إصلاحات أمنية، وفيه مزودين كبار (مثل Firebase) صاروا ينشرون على <span class="en">SPM</span> بس.</span></li>
+        <li><span><b>اقفلوا النسخ:</b> لين تنتقلون، خلّوا <code>Podfile.lock</code> داخل الـ <span class="en">repo</span> عشان كل بناء يطلع نفس الشي.</span></li>
+        <li><span><b>الـ CI:</b> شيكوا خط البناء. مكتبات <span class="en">SPM</span> تنزل من GitHub غالباً، فلو شبكة الشركة تحجبه، البناء بيفشل.</span></li>
+        <li><span><b>عندكم مكتبة منشورة؟</b> أضيفوا <code>Package.swift</code> جنب الـ <span class="en">podspec</span>. وفي React Native فيه <code>npx react-native spm scaffold</code> يولّد لكم واحد من الـ <span class="en">podspec</span>.</span></li>
+        <li><span><b>حطوا موعد:</b> خلّوا الانتقال مهمة لها تاريخ في الـ <span class="en">sprint</span> الجاي، مو «لما نفضى».</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">أداة اليوم: <span class="en">dart migrate</span></span><span class="ms" aria-hidden="true">build</span></h2>
+      <p>نزل مع Dart 3.14 في نفس يوم Flutter 3.50. أمر واحد يرقّي الكود للإصدار الجاي من Dart: يصلّح اللي بينكسر، واختيارياً يحدّث باقي الكود لأسلوب أحدث. ابدأوا بـ <code>dart migrate --dry-run</code> على <span class="en">package</span> وحدة وشوفوا وش بيغيّر قبل ما تعتمدونه. ولو بتلمسون المشروع عشان <span class="en">SPM</span>، هذا وقت مناسب تشيلون فيه الغبار عن الباقي.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">خطأ شائع</span><span class="ms" aria-hidden="true">error</span></h2>
+      <div class="mf">
+        <div class="myth"><small>الاعتقاد</small><b>«<code>pod install</code> شغال، يعني ما علينا شي.»</b></div>
+        <div class="fact"><small>الواقع</small>هو شغال لأنه يقرأ نسخ قديمة. المشكلة تظهر يوم تحتاجون تحديث: ثغرة في <span class="en">SDK</span> الدفع، أو متطلب جديد من Apple. ساعتها الإصلاح موجود على <span class="en">SPM</span> بس، وأنتم مضطرين تنتقلون تحت ضغط.</div>
+      </div>
+      <p class="note">ملاحظة: CocoaPods نفسه كأداة ما انحذف، وتقدرون تستخدمونه مع مستودع <span class="en">specs</span> خاص فيكم. لكن صيانة ملفات الـ <span class="en">podspec</span> بتصير مسؤوليتكم، وFirebase مثلاً قالت إنها ما بتدعم هالطريقة رسمياً.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">سؤال اليوم</span><span class="ms" aria-hidden="true">help</span></h2>
+      <p class="question">كم مكتبة في <code>Podfile.lock</code> عندكم ما لها <code>Package.swift</code> لين اليوم؟ والأهم: مين مسؤول عن كل وحدة منها؟</p>
+    </div>
+
+    <div class="block sources">
+      <h2 class="band"><span class="band-t">المصادر</span><span class="ms" aria-hidden="true">link</span></h2>
+      <ol>
+        <li><a href="https://blog.cocoapods.org/CocoaPods-Specs-Repo/">CocoaPods Blog: CocoaPods Specs Repo going read-only</a></li>
+        <li><a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers">Flutter Docs: Swift Package Manager for app developers</a></li>
+        <li><a href="https://verygood.ventures/blog/flutter-3-50-dart-3-14/">Very Good Ventures: Flutter 3.50 and Dart 3.14</a></li>
+        <li><a href="https://docs.sentry.io/platforms/react-native/manual-setup/swift-package-manager/">Sentry Docs: React Native and Swift Package Manager</a></li>
+        <li><a href="https://firebase.google.com/docs/ios/cocoapods-deprecation">Firebase: CocoaPods deprecation</a></li>
+        <li><a href="https://opentelemetry.io/blog/2026/otel-swift-cocoapods-deprecation/">OpenTelemetry: CocoaPods deprecation notice for OpenTelemetry Swift</a></li>
+      </ol>
+    </div>
+    <hr class="rule">
+
+    <div class="block">
+      <div class="tags"><span>تطوير التطبيقات</span><span>iOS</span><span>Flutter</span><span>React Native</span></div>
+      <p class="signoff">نشوفكم بكرة الساعة 8 مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>
+  </div>
+</article>
+<section class="join" id="subscribe" hidden>
+  <div class="join-in">
+    <h2 class="join-title" aria-label="خلك قريب من كل فكرة تستحق تعرفها">خلـــك قريب من كل فكـــرة<br><em>تستحـــق تعرفـــها</em></h2>
+    <p class="join-sub">كل صباح، جرعة جديدة.. ومعرفة تفتح لك ألف باب.</p>
+    <form class="join-form" method="post" target="_blank" data-form="subscribe">
+      <label class="sr" for="sub-email">إيميلك</label>
+      <div class="join-field">
+        <input id="sub-email" type="email" name="email" required placeholder="name@example.com" dir="ltr" autocomplete="email">
+        <button type="submit"><span>اشترك</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 7v9M7 7h9"/></svg></button>
+      </div>
+      <input type="hidden" name="embed" value="1">
+      <details class="join-topics">
+        <summary>وش يهمك أكثر؟</summary>
+        <label class="sr" for="sub-interests">المواضيع اللي تهمك</label>
+        <input id="sub-interests" class="join-interests" type="text" name="metadata__interests" maxlength="200" placeholder="اكتب المواضيع اللي تهمك، مثلاً: الذكاء الاصطناعي، الاستثمار، الكتابة" autocomplete="off">
+      </details>
+    </form>
+    <p class="join-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<nav class="pager" id="pager" aria-label="التنقل بين الأعداد"></nav>
+<h2 class="section-title">أعداد سابقة</h2>
+<div class="cards more" id="more"><p class="empty">جاري التحميل…</p></div>
+</main>
+<footer class="foot"><span>جرعة · تُرسل كل صباح</span><a href="../">كل الأعداد</a><span><a href="https://www.instagram.com/jur.3a/" target="_blank" rel="noopener">انستقرام</a> · <a href="mailto:jur3a.me@gmail.com" dir="ltr">jur3a.me@gmail.com</a></span></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/share.js"></script>
+</body>
+</html>
