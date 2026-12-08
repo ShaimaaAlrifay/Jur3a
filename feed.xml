@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #39: نوّعوا، لا تكثّرون بس</title>
+    <link>https://jur3a.shhhhh.me/issues/039</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/039.html</guid>
+    <pubDate>Tue, 08 Dec 2026 05:00:00 +0000</pubDate>
+    <category>الصحة البدنية</category>
+    <description>دراسة تابعت 111 ألف شخص لـ 30 سنة لقت إن تنويع أنواع الحركة ارتبط بعمر أطول، حتى مع نفس كمية التمرين.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #38: CocoaPods قفّل الباب</title>
     <link>https://jur3a.shhhhh.me/issues/038</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/038.html</guid>
@@ -266,15 +275,6 @@
     <category>قصص وأدب عربي</category>
     <description>حكاية من كليلة ودمنة عمرها أكثر من 1200 سنة، وفيها درس في القيادة والعمل الجماعي يصلح لاجتماع بكرة.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/literature.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #9: أسبوع زر الإيقاف</title>
-    <link>https://jur3a.shhhhh.me/issues/009</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/009.html</guid>
-    <pubDate>Sun, 08 Nov 2026 05:00:00 +0000</pubDate>
-    <category>خلاصة التقنية</category>
-    <description>عدد خاص: أهم أخبار التقنية في أسبوع، من أمن الـ agents لاستحواذات Git لـ Python بدون JIT.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

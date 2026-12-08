@@ -420,6 +420,17 @@
    "title": "CocoaPods قفّل الباب",
    "subtitle": "من 2 ديسمبر ما عاد CocoaPods يستقبل أي نسخة جديدة، وهذا اللي يعنيه لتطبيقات iOS وFlutter وReact Native وكيف تنتقلون لـ Swift Package Manager بهدوء.",
    "cover": "assets/covers/apps.jpg"
+  },
+  {
+   "number": 39,
+   "slug": "039",
+   "date": "2026-12-08",
+   "topic": "الصحة البدنية",
+   "minutes": 6,
+   "keyword": "خَلطـــة",
+   "title": "نوّعوا، لا تكثّرون بس",
+   "subtitle": "دراسة تابعت 111 ألف شخص لـ 30 سنة لقت إن تنويع أنواع الحركة ارتبط بعمر أطول، حتى مع نفس كمية التمرين.",
+   "cover": "assets/covers/fitness.jpg"
   }
  ]
 }
