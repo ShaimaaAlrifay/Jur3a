@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #40: سلّموا على الغريب</title>
+    <link>https://jur3a.shhhhh.me/issues/040</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/040.html</guid>
+    <pubDate>Wed, 09 Dec 2026 05:00:00 +0000</pubDate>
+    <category>الصحة النفسية</category>
+    <description>سوالف دقيقة مع الباريستا أو الجار ترفع المزاج والانتماء أكثر مما نتوقع، وتحدي 5 أيام يكسر حاجز الإحراج.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/mental.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #39: نوّعوا، لا تكثّرون بس</title>
     <link>https://jur3a.shhhhh.me/issues/039</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/039.html</guid>
@@ -266,15 +275,6 @@
     <category>تراث سعودي</category>
     <description>كيف صارت العرضة النجدية أول عنصر سعودي منفرد في قائمة اليونسكو للتراث غير المادي، ووش معنى اسمها.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #10: الحمامة المطوّقة والشبكة</title>
-    <link>https://jur3a.shhhhh.me/issues/010</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/010.html</guid>
-    <pubDate>Mon, 09 Nov 2026 05:00:00 +0000</pubDate>
-    <category>قصص وأدب عربي</category>
-    <description>حكاية من كليلة ودمنة عمرها أكثر من 1200 سنة، وفيها درس في القيادة والعمل الجماعي يصلح لاجتماع بكرة.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/literature.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
