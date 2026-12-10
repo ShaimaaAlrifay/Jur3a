@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #41: اعتذروا صح، مو بس بسرعة</title>
+    <link>https://jur3a.shhhhh.me/issues/041</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/041.html</guid>
+    <pubDate>Thu, 10 Dec 2026 05:00:00 +0000</pubDate>
+    <category>المهارات الناعمة</category>
+    <description>دراسة على 755 شخص تكشف أقوى عنصرين في الاعتذار، وليش «آسف» في أول ثانية ممكن تخرب كل شي.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/soft-skills.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #40: سلّموا على الغريب</title>
     <link>https://jur3a.shhhhh.me/issues/040</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/040.html</guid>
@@ -266,15 +275,6 @@
     <category>هندسة البرمجيات</category>
     <description>ثغرات أكتوبر ضربت كل طبقات البرمجيات تقريباً في وقت واحد، وهذا الإعداد البسيط يحميكم من أغلب الحزم الخبيثة.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/engineering.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #11: العرضة: لما يصير الشعر خطوة</title>
-    <link>https://jur3a.shhhhh.me/issues/011</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/011.html</guid>
-    <pubDate>Tue, 10 Nov 2026 05:00:00 +0000</pubDate>
-    <category>تراث سعودي</category>
-    <description>كيف صارت العرضة النجدية أول عنصر سعودي منفرد في قائمة اليونسكو للتراث غير المادي، ووش معنى اسمها.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
