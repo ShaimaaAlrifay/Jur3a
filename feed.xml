@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #42: خلّوا عملاءكم ينشرون عنكم</title>
+    <link>https://jur3a.shhhhh.me/issues/042</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/042.html</guid>
+    <pubDate>Fri, 11 Dec 2026 05:00:00 +0000</pubDate>
+    <category>التسويق</category>
+    <description>Spotify Wrapped كسر رقم سنة كاملة في يوم واحد، وهذي الطريقة اللي تقدرون تطبقونها حتى لو مشروعكم صغير.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/marketing.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #41: اعتذروا صح، مو بس بسرعة</title>
     <link>https://jur3a.shhhhh.me/issues/041</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/041.html</guid>
@@ -266,15 +275,6 @@
     <category>ريادة الأعمال</category>
     <description>ثلاث قواعد من The Mom Test تخلي العميل يقول لكم الحقيقة عن فكرتكم، مع أسئلة جاهزة تبدون فيها هالأسبوع.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/startups.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #12: أسبوع انكسرت فيه خمس طبقات</title>
-    <link>https://jur3a.shhhhh.me/issues/012</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/012.html</guid>
-    <pubDate>Wed, 11 Nov 2026 05:00:00 +0000</pubDate>
-    <category>هندسة البرمجيات</category>
-    <description>ثغرات أكتوبر ضربت كل طبقات البرمجيات تقريباً في وقت واحد، وهذا الإعداد البسيط يحميكم من أغلب الحزم الخبيثة.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/engineering.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
