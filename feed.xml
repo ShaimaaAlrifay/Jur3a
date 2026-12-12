@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #43: نموذج ما يتعب</title>
+    <link>https://jur3a.shhhhh.me/issues/043</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/043.html</guid>
+    <pubDate>Sat, 12 Dec 2026 05:00:00 +0000</pubDate>
+    <category>خلاصة التقنية</category>
+    <description>OpenAI تطلق نموذج يشتغل أكثر من يوم على مشكلة وحدة لكنه يتجاهل الاستئذان أكثر، وChatGPT ينهي المحادثات العنيفة، وTidal تطرد الموسيقى المولّدة.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #42: خلّوا عملاءكم ينشرون عنكم</title>
     <link>https://jur3a.shhhhh.me/issues/042</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/042.html</guid>
@@ -266,15 +275,6 @@
     <category>إدارة المنتجات</category>
     <description>الـ Pre-mortem: تتخيلون إن الإطلاق فشل، وتكتشفون الأسباب وأنتم لسا تقدرون تصلحونها، في جلسة 30 دقيقة.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/product.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #13: اسألوا بطريقة ما تقدر أمكم تجاملكم فيها</title>
-    <link>https://jur3a.shhhhh.me/issues/013</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/013.html</guid>
-    <pubDate>Thu, 12 Nov 2026 05:00:00 +0000</pubDate>
-    <category>ريادة الأعمال</category>
-    <description>ثلاث قواعد من The Mom Test تخلي العميل يقول لكم الحقيقة عن فكرتكم، مع أسئلة جاهزة تبدون فيها هالأسبوع.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/startups.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
