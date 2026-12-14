@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #45: القط العسيري: جدار يستقبل الضيف</title>
+    <link>https://jur3a.shhhhh.me/issues/045</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/045.html</guid>
+    <pubDate>Mon, 14 Dec 2026 05:00:00 +0000</pubDate>
+    <category>تراث سعودي</category>
+    <description>كيف حوّلت نساء عسير جدران المجالس للوحات ملونة، وليش صار هالفن النسائي تراث عالمي في اليونسكو.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #44: لا ترجعون بخفّي حنين</title>
     <link>https://jur3a.shhhhh.me/issues/044</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/044.html</guid>
@@ -266,15 +275,6 @@
     <category>الصحة البدنية</category>
     <description>دراسة على أكثر من 100 ألف شخص تقول إن سرعة مشيكم ممكن تعوّض جزء من الخطوات الناقصة، وهذي طريقة تقيسون فيها إيقاعكم بـ 15 ثانية.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #15: بطارية المستخدم صارت مقياس جودة</title>
-    <link>https://jur3a.shhhhh.me/issues/015</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/015.html</guid>
-    <pubDate>Sat, 14 Nov 2026 05:00:00 +0000</pubDate>
-    <category>تطوير التطبيقات</category>
-    <description>Google Play تخفي التطبيقات اللي تبقي المعالج صاحي والشاشة مطفية؛ هذي خمس حالات شائعة وإصلاحها.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/apps.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
