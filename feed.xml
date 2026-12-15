@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #46: الكود أسرع، والطابور أطول</title>
+    <link>https://jur3a.shhhhh.me/issues/046</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/046.html</guid>
+    <pubDate>Tue, 15 Dec 2026 05:00:00 +0000</pubDate>
+    <category>هندسة البرمجيات</category>
+    <description>دراسة على 718 شركة: الكود زاد 30% والإنجاز مكانه، لأن الزحمة انتقلت للمراجعة. وهذي طريقة تفكونها.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/engineering.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #45: القط العسيري: جدار يستقبل الضيف</title>
     <link>https://jur3a.shhhhh.me/issues/045</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/045.html</guid>
@@ -266,15 +275,6 @@
     <category>الصحة النفسية</category>
     <description>لحظات «واو» الصغيرة في يومكم ممكن تخفف التوتر وترجّع مشاكلكم لحجمها الطبيعي، وهذي طريقة سهلة تجربونها هالأسبوع.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/mental.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #16: الخطوة السريعة تحسب أكثر</title>
-    <link>https://jur3a.shhhhh.me/issues/016</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/016.html</guid>
-    <pubDate>Sun, 15 Nov 2026 05:00:00 +0000</pubDate>
-    <category>الصحة البدنية</category>
-    <description>دراسة على أكثر من 100 ألف شخص تقول إن سرعة مشيكم ممكن تعوّض جزء من الخطوات الناقصة، وهذي طريقة تقيسون فيها إيقاعكم بـ 15 ثانية.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

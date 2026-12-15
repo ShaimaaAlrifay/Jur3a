@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جرعة #46: الكود أسرع، والطابور أطول</title>
+<meta name="description" content="دراسة على 718 شركة: الكود زاد 30% والإنجاز مكانه، لأن الزحمة انتقلت للمراجعة. وهذي طريقة تفكونها.">
+<meta name="author" content="جرعة">
+<link rel="canonical" href="https://jur3a.shhhhh.me/issues/046">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="جرعة">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="جرعة #46: الكود أسرع، والطابور أطول">
+<meta property="og:description" content="دراسة على 718 شركة: الكود زاد 30% والإنجاز مكانه، لأن الزحمة انتقلت للمراجعة. وهذي طريقة تفكونها.">
+<meta property="og:url" content="https://jur3a.shhhhh.me/issues/046">
+<meta property="og:image" content="https://jur3a.shhhhh.me/assets/covers/engineering.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="غلاف جرعة #46: الكود أسرع، والطابور أطول">
+<meta property="article:published_time" content="2026-12-15T08:00:00+03:00">
+<meta property="article:section" content="هندسة البرمجيات">
+<meta property="article:tag" content="هندسة البرمجيات">
+<meta property="article:tag" content="Code Review">
+<meta property="article:tag" content="AI Agents">
+<meta property="article:tag" content="GitHub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جرعة #46: الكود أسرع، والطابور أطول">
+<meta name="twitter:description" content="دراسة على 718 شركة: الكود زاد 30% والإنجاز مكانه، لأن الزحمة انتقلت للمراجعة. وهذي طريقة تفكونها.">
+<meta name="twitter:image" content="https://jur3a.shhhhh.me/assets/covers/engineering.jpg">
+<meta name="twitter:image:alt" content="غلاف جرعة #46: الكود أسرع، والطابور أطول">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "جرعة #46: الكود أسرع، والطابور أطول", "description": "دراسة على 718 شركة: الكود زاد 30% والإنجاز مكانه، لأن الزحمة انتقلت للمراجعة. وهذي طريقة تفكونها.", "image": "https://jur3a.shhhhh.me/assets/covers/engineering.jpg", "url": "https://jur3a.shhhhh.me/issues/046", "mainEntityOfPage": "https://jur3a.shhhhh.me/issues/046", "datePublished": "2026-12-15T08:00:00+03:00", "inLanguage": "ar", "articleSection": "هندسة البرمجيات", "keywords": "هندسة البرمجيات, Code Review, AI Agents, GitHub", "timeRequired": "PT6M", "publisher": {"@type": "Organization", "name": "جرعة", "logo": {"@type": "ImageObject", "url": "https://jur3a.shhhhh.me/assets/icon-192.png"}}}</script>
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="جرعة" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-base="../" data-issue="46">
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="../">جرعة<i>.</i></a>
+  <nav class="nav"><a href="../">كل الأعداد</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="sheet">
+  <div class="cover photo">
+    <img class="cover-img" src="../assets/covers/engineering.jpg" alt="" width="1500" height="1000">
+    <div class="cover-in">
+      <div class="cover-top"><span><b>جرعة</b>العدد 46</span><span>الثلاثاء 15 ديسمبر 2026</span></div>
+      <p class="keyword" aria-hidden="true">طابـــور</p>
+      <div class="cover-bot"><span class="chip">هندسة البرمجيات</span><span class="n">#46</span></div>
+    </div>
+  </div>
+  <header class="head">
+    <h1>الكود أسرع، والطابور أطول</h1>
+    <p class="sub">دراسة على 718 شركة: الكود زاد 30% والإنجاز مكانه، لأن الزحمة انتقلت للمراجعة. وهذي طريقة تفكونها.</p>
+    <div class="meta"><span>الثلاثاء 15 ديسمبر 2026</span><span>6 دقائق قراءة</span></div>
+  </header>
+  <div class="body">
+    <div class="block">
+      <p class="opener">صباح الخير ☕ تخيلوا مطعم ركّب فرن يخبز أسرع بـ 30%، بس اللي يذوق ويوقّع على كل طبق شخص واحد. وش بيصير؟ بالضبط: طابور عند الباب. وهذا تقريباً اللي لقاه باحثين من Harvard في 718 شركة تستخدم أدوات البرمجة بالذكاء الاصطناعي.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>الكود زاد حوالي 30%، لكن المهام اللي وصلت للإنتاج ما زادت زيادة واضحة إحصائياً.</li>
+          <li>السبب الأقرب: المراجعة. الـ <span class="en">pull request</span> صار ياخذ 3.45 يوم زيادة عشان يندمج.</li>
+          <li>اليوم: أمر واحد يقيس الطابور عندكم، وطريقة تقسّمون فيها الـ <span class="en">PR</span> الكبير لطبقات صغيرة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">الحكاية</span><span class="ms" aria-hidden="true">auto_stories</span></h2>
+      <p>الباحثين Fiona Chen وJames Stratton من Harvard تابعوا بيانات 725,938 موظف في 718 شركة، من يناير 2021 إلى مارس 2026. البيانات جاية من منصة Jellyfish اللي تحلل شغل الفرق الهندسية، وفيها أكثر من 49 مليون <span class="en">pull request</span>. والفكرة بسيطة: قارنوا الشركات اللي بدت تستخدم أدوات البرمجة الذكية بالشركات اللي لسا ما بدت، شهر بشهر.</p>
+      <p>النتيجة تنقسم نصين. النص الأول يفرّح، والثاني يوجع:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>المقياس</th><th>التغيّر بعد الاستخدام</th></tr></thead>
+          <tbody>
+            <tr><td>سطور الكود المضافة لكل موظف شهرياً</td><td>+30% تقريباً</td></tr>
+            <tr><td>عدد الـ <span class="en">commits</span></td><td>+20%</td></tr>
+            <tr><td>عدد الـ <span class="en">pull requests</span></td><td>+23%</td></tr>
+            <tr><td>الوقت من فتح الـ <span class="en">PR</span> إلى دمجه</td><td>+3.45 يوم، فوق متوسط 7.03 يوم</td></tr>
+            <tr><td>تعليقات المراجعة على كل <span class="en">PR</span></td><td>+35%</td></tr>
+            <tr><td>المهام المنجزة في Jira</td><td>ما فيه زيادة واضحة إحصائياً</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>يعني الكتابة أسرعت، والشغل وقف عند الباب اللي بعدها. وحتى أدوات المراجعة الآلية ما فكّت الزحمة: حوالي 80% من الشركات جربتها، لكنها كتبت 23.3% بس من تعليقات المراجعة.</p>
+
+      <h3>مو دراسة وحدة</h3>
+      <p>تقرير LinearB لعام 2026 شاف نفس الزحمة من زاوية ثانية: الـ <span class="en">PR</span> اللي يفتحه <span class="en">agent</span> ينتظر 17.6 ساعة لين يبدأ أحد يراجعه، مقابل 3.4 ساعات للـ <span class="en">PR</span> العادي (عند الشريحة المئوية 75). وبعد 30 يوم، اندمج 32.7% بس من الـ <span class="en">PRs</span> المولّدة بالذكاء الاصطناعي، مقابل 84.4% من المكتوبة بيد البشر.</p>
+      <p>وورقة ثانية من NBER على أكثر من 500 ألف مطور في GitHub لقت نفس الفجوة: الـ <span class="en">commits</span> زادت 240% تراكمياً مع الـ <span class="en">agents</span> المستقلة، والإصدارات الفعلية زادت 30% بس.</p>
+
+      <h3>قبل ما تستعجلون بالحكم</h3>
+      <p>دراسة Harvard ورقة عمل، وما فيه إشارة إنها مرت بتحكيم علمي كامل. وتقيس الأثر القصير المدى، وما تشوف الاشتراكات الفردية اللي ما تدري عنها الشركة. و«ما فيه زيادة واضحة» ما تعني صفر أكيد: البيانات تستبعد زيادة أكبر من 12% تقريباً، وممكن فيه تحسن أصغر ما انمسك. وLinearB وJellyfish شركات تبيع أدوات قياس للفرق الهندسية، فاقرأوا الأرقام وهالشي في بالكم.</p>
+      <blockquote>إذا سرّعتوا خطوة وحدة في خط الإنتاج، ما سرّعتوا الخط. نقلتوا الزحمة للخطوة اللي بعدها.</blockquote>
+
+      <h3>طيب وش الحل؟</h3>
+      <p>دليل Google الهندسي كتب الوصفة قبل موجة الـ <span class="en">agents</span> بسنين، وهي ثلاث قواعد:</p>
+      <div class="stack">
+        <div class="ring"><span class="k">Small</span><div>حوالي 100 سطر حجم معقول للتغيير الواحد، و1000 سطر غالباً كبير زيادة.<small>وعدد الملفات يحسب: 200 سطر في ملف واحد غير 200 سطر موزعة على 50 ملف.</small></div></div>
+        <div class="ring"><span class="k">Fast</span><div>يوم عمل واحد هو أقصى مدة للرد على طلب مراجعة.<small>بس لا تقطعون تركيزكم. راجعوا عند أول وقفة طبيعية: بعد الغدا أو بعد اجتماع.</small></div></div>
+        <div class="ring"><span class="k">Split</span><div>افصلوا إعادة الترتيب (<span class="en">refactoring</span>) عن الميزة الجديدة أو إصلاح الخطأ.<small>واختبارات الميزة تجي معها في نفس التغيير، مو بعدها.</small></div></div>
+      </div>
+      <p>وللأمانة: دراسة Harvard ما لقت إن حجم الـ <span class="en">PR</span> كبر، بينما LinearB تقول إن اللي بمساعدة الذكاء الاصطناعي أكبر بـ 2.6 مرة. فلا تاخذون كلام أحد، ولا كلامنا. قيسوا عندكم أول.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">طبّقوها اليوم</span><span class="ms" aria-hidden="true">bolt</span></h2>
+      <p>شغّلوا هالأمر داخل أي مستودع على GitHub. ياخذ آخر 100 <span class="en">PR</span> اندمجت، ويعطيكم وسيط ساعات الانتظار للصغيرة والكبيرة كل وحدة لحالها:</p>
+<pre>gh pr list --state merged --limit 100 \
+  --json createdAt,mergedAt,additions,deletions |
+jq -r 'group_by(.additions + .deletions &gt; 200)[]
+  | (if .[0].additions + .[0].deletions &gt; 200
+     then "big  " else "small" end)
+  + "  n=\(length)  median_h="
+  + (map(((.mergedAt|fromdate) - (.createdAt|fromdate)) / 3600)
+     | sort | .[length/2|floor] | round | tostring)'</pre>
+      <ol class="clean">
+        <li>اكتبوا الرقمين في مكان يشوفه الفريق. هذا خط البداية.</li>
+        <li>اتفقوا على قاعدة وحدة لأسبوعين: أي <span class="en">PR</span> فوق 200 سطر ينقسم، أو يكتب صاحبه ليش ما ينقسم.</li>
+        <li>كل <span class="en">PR</span> يفتحه <span class="en">agent</span> لازم يكون له إنسان مسؤول عنه بالاسم، من لحظة تسليم المهمة.</li>
+        <li>بعد أسبوعين، شغّلوا الأمر مرة ثانية وقارنوا.</li>
+      </ol>
+      <p class="note">حد الـ 200 سطر اختيارنا كنقطة بداية، مو رقم من الدراسات. عدّلوه على مقاس مشروعكم.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">على السريع</span><span class="ms" aria-hidden="true">electric_bolt</span></h2>
+      <div class="bites">
+        <div class="bite"><span class="tag">Node.js</span><p><b>حدّثوا اليوم مو بكرة.</b> إصدارات 9 ديسمبر الأمنية (26.15.0 و24.24.0 و22.24.0) سدّت 17 ثغرة، منها 4 عالية الخطورة. وحدة منها في <span class="en">HTTP/2</span> تخلي أي عميل بدون تسجيل دخول يطيّح السيرفر.</p></div>
+        <div class="bite"><span class="tag">GitHub</span><p><b>باب خطير انقفل.</b> من 2 ديسمبر، GitHub Actions بدت توقف <span class="en">pull_request_target</span> افتراضياً في المستودعات العامة المتأثرة، إلا إذا سمحت له سياسة صريحة. إذا وقف عندكم <span class="en">workflow</span> فجأة، شوفوا صفحة <span class="en">Policy insights</span>.</p></div>
+        <div class="bite"><span class="tag">Azure</span><p><b>ليلة طويلة للتخزين.</b> يوم 13 ديسمبر تعطلت مجموعات من Azure Storage في عدة مناطق حوالي 11 ساعة، وتأثرت معها أجهزة افتراضية وقواعد بيانات. Microsoft تقول إن برنامج <span class="en">Host Agent</span> على السيرفرات كان يتوقف فجأة، والتحقيق في السبب الجذري كان لسا مستمر أمس.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">رقم اليوم</span><span class="ms" aria-hidden="true">insights</span></h2>
+      <div class="bignum">
+        <span class="n">49%</span>
+        <p>الزيادة في الوقت من فتح الـ <span class="en">pull request</span> إلى دمجه، بعد ما بدت الشركات تستخدم أدوات البرمجة الذكية. يعني من حوالي 7 أيام إلى 10 أيام ونص. ونسبة الـ <span class="en">PRs</span> اللي رجعت بطلب تعديل زادت 12 نقطة فوق 13%، يعني تقريباً الضعف.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">أداة اليوم: <span class="en">gh stack</span></span><span class="ms" aria-hidden="true">build</span></h2>
+      <p>تقسيم الـ <span class="en">PR</span> الكبير كان متعب لأن كل قطعة تنتظر اللي قبلها. من 6 أكتوبر، صارت الـ <span class="en">stacked pull requests</span> متاحة رسمياً لكل خطط github.com: كل <span class="en">PR</span> مبني على اللي تحته، وكل واحد تصير له مراجعة لحاله. وتقول GitHub إن المستودعات اللي استخدمتها دمجت كود أكثر بـ 9% من مثيلاتها، وهذا رقمها هي وما تحقق منه طرف مستقل.</p>
+<pre>gh extension install github/gh-stack
+gh stack init                 # name the first branch
+# ...code, git add, git commit
+gh stack add api-layer        # next branch on top
+# ...code, git add, git commit
+gh stack push
+gh stack submit               # open the linked PRs
+gh stack view                 # see the whole stack</pre>
+      <p>تحتاجون <span class="en">GitHub CLI</span> نسخة 2.90.0 أو أحدث. و<span class="en">api-layer</span> مجرد مثال لاسم الفرع.</p>
+      <p><a href="https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart">docs.github.com: Stacked PRs quickstart</a></p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">سؤال اليوم</span><span class="ms" aria-hidden="true">help</span></h2>
+      <p class="question">لو تضاعف الكود في فريقكم بكرة الصبح، مين اللي بيراجعه؟ وهل وقت المراجعة محسوب في خططكم، أو شغل مخفي يسويه نفس الشخصين كل مرة؟</p>
+    </div>
+
+    <div class="block sources">
+      <h2 class="band"><span class="band-t">المصادر</span><span class="ms" aria-hidden="true">link</span></h2>
+      <ol>
+        <li><a href="https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/">ComplexDiscovery: ملخص دراسة Harvard وورقة NBER وحدودهما</a></li>
+        <li><a href="https://forkast.news/ai-coding-agents-write-30-more-code-and-resolve-zero-additional-issues-harvard-study-finds">Forkast: AI coding agents write 30% more code, Harvard study finds</a></li>
+        <li><a href="https://linearb.io/resources/ai-code-review-bottleneck">LinearB: AI code review bottleneck</a></li>
+        <li><a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Google Engineering Practices: Small CLs</a></li>
+        <li><a href="https://google.github.io/eng-practices/review/reviewer/speed.html">Google Engineering Practices: Speed of code reviews</a></li>
+        <li><a href="https://blog.github.com/changelog/2026-10-06-stacked-pull-requests-generally-available/">GitHub Changelog: Stacked pull requests generally available</a></li>
+        <li><a href="https://docs.github.com/en/pull-requests/get-started/stacked-prs-quickstart">GitHub Docs: Stacked PRs quickstart</a></li>
+        <li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js: December 2026 security releases</a></li>
+        <li><a href="https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/">GitHub Changelog: pull_request_target enforcement</a></li>
+        <li><a href="https://safeguard.sh/resources/blog/azure-storage-outage-dec-2026-host-agent-failures-lessons">Safeguard: Azure Storage outage, December 2026</a></li>
+      </ol>
+    </div>
+    <hr class="rule">
+
+    <div class="block">
+      <div class="tags"><span>هندسة البرمجيات</span><span>Code Review</span><span>AI Agents</span><span>GitHub</span></div>
+      <p class="signoff">نشوفكم بكرة الساعة 8 مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>
+  </div>
+</article>
+<section class="join" id="subscribe" hidden>
+  <div class="join-in">
+    <h2 class="join-title" aria-label="خلّوكم قريبين من كل فكرة تستاهل تعرفونها">خلّـــوكم قريبين من كل فكـــرة<br><em>تستاهـــل تعرفـــونها</em></h2>
+    <p class="join-sub">كل صباح، جرعة جديدة.. ومعرفة تفتح لكم ألف باب.</p>
+    <form class="join-form" method="post" target="_blank" data-form="subscribe">
+      <label class="sr" for="sub-email">الإيميل</label>
+      <div class="join-field">
+        <input id="sub-email" type="email" name="email" required placeholder="name@example.com" dir="ltr" autocomplete="email">
+        <button type="submit"><span>اشتركوا</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 7v9M7 7h9"/></svg></button>
+      </div>
+      <input type="hidden" name="embed" value="1">
+      <details class="join-topics">
+        <summary>وش يهمكم أكثر؟</summary>
+        <label class="sr" for="sub-interests">المواضيع اللي تهمكم</label>
+        <input id="sub-interests" class="join-interests" type="text" name="metadata__interests" maxlength="200" placeholder="اكتبوا المواضيع اللي تهمكم، مثلاً: الذكاء الاصطناعي، الاستثمار، الكتابة" autocomplete="off">
+      </details>
+    </form>
+    <p class="join-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<nav class="pager" id="pager" aria-label="التنقل بين الأعداد"></nav>
+<h2 class="section-title">أعداد سابقة</h2>
+<div class="cards more" id="more"><p class="empty">جاري التحميل…</p></div>
+</main>
+<footer class="foot"><div class="foot-brand"><a class="logo" href="../">جرعة<i>.</i></a><p>فكرة وحدة تقرونها مع قهوتكم.</p></div><nav class="foot-social" aria-label="حسابات جرعة"><a href="https://www.instagram.com/jur.3a/" target="_blank" rel="noopener" aria-label="انستقرام" title="انستقرام"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="mailto:jur3a.me@gmail.com" aria-label="راسلونا: jur3a.me@gmail.com" title="jur3a.me@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a></nav></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/share.js"></script>
+</body>
+</html>
