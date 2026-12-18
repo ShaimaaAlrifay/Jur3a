@@ -1,0 +1,124 @@
+    <div class="block">
+      <p class="opener">صباح الخير ☕ لين الأسبوع اللي فات، لو مديرة فريق من 10 أشخاص حبّت تشترك لهم كلهم في تطبيقكم، كان الحل إن كل واحد يدفع لحاله أو تروح لموقعكم. من 14 ديسمبر صار الدفع مرة وحدة من داخل التطبيق، والدعوة للباقين برابط.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>Apple أطلقت <span class="en">Group Purchases</span>: شخص واحد يشتري عدة مقاعد من اشتراككم بعملية شراء وحدة، وكل عضو يدخل بحسابه الخاص.</li>
+          <li>الميزة مفعّلة افتراضياً لأغلب الاشتراكات اللي على <span class="en">StoreKit 2</span>، وتقدرون تحطون لين 5 شرائح أسعار تنزل مع زيادة المقاعد.</li>
+          <li>اليوم: وين تقفون، وكيف تحسبون السعر، وقائمة فحص قبل ما يشتري أول فريق.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>وش صار؟</h2>
+      <p>في WWDC26 (يونيو) أعلنت Apple إنها بتبيع الاشتراكات للمجموعات والمنظمات من طريقين. الأول نزل في أكتوبر: <b>الشراء بالجملة</b> (<span class="en">Volume Purchasing</span>) عن طريق Apple Business وApple School Manager، والمنظمة توزّع المقاعد على أجهزتها. والثاني نزل في 14 ديسمبر: <b>الشراء الجماعي</b> (<span class="en">Group Purchases</span>) داخل تطبيقكم نفسه.</p>
+      <p><b>كيف يشتغل؟</b> المشتري يختار عدد المقاعد ويدفع بعملية <span class="en">In-App Purchase</span> وحدة. بعدها Apple تتولى الدعوات: يطلع له رابط يرسله للفريق، وكل واحد يقبل الدعوة ياخذ مقعد تلقائياً ويدخل بحساب Apple الخاص فيه، وتجربته في التطبيق تكون مستقلة. والمشتري يقدر يعيد توزيع المقاعد حسب حاجته.</p>
+      <p><b>ليش يهمكم؟</b> لأن تطبيقكم صار عنده عميل جديد ما كان يوصله بسهولة: الفرق الصغيرة، والفصول، والنوادي، والشركات الصغيرة. ومن دون ما تبنون نظام فوترة ثاني على موقعكم.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>الأرقام</h2>
+      <div class="bites">
+        <div class="bite"><span class="tag">👥 100</span><p>أقصى حجم للمجموعة في الشراء الجماعي، والمشتري نفسه منهم. أما الشراء بالجملة للمنظمات فما له حد أعلى.</p></div>
+        <div class="bite"><span class="tag">🏷️ 5 شرائح</span><p>أقصى عدد لشرائح الأسعار، وكل شريحة سعر المقعد فيها أرخص من اللي قبلها.</p></div>
+        <div class="bite"><span class="tag">🛠️ Xcode 27.3</span><p>أقل نسخة تحتاجونها عشان تستخدمون واجهات <span class="en">multiseat</span> في <span class="en">StoreKit 2</span> وتعرضون أسعار المجموعات.</p></div>
+        <div class="bite"><span class="tag">📉 ~20%</span><p>التوفير في متوسط سعر المقعد لفريق من 50 شخص، في مثال Apple نفسها اللي بالأسفل.</p></div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>وين أنتم بالضبط؟</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>وضع اشتراككم</th><th>الحالة الافتراضية</th><th>الخطوة الحين</th></tr></thead>
+          <tbody>
+          <tr><td>على <span class="en">StoreKit 2</span> وبدون <span class="en">Family Sharing</span></td><td>المقاعد المتعددة مفعّلة</td><td>قرروا الأسعار، وابنوا واجهة اختيار عدد المقاعد</td></tr>
+          <tr><td>مفعّل فيه <span class="en">Family Sharing</span></td><td>مطفية افتراضياً</td><td>لو فعّلتوها، المشتري بس يشارك مقعده مع عايلته، وباقي المقاعد فردية</td></tr>
+          <tr><td>ما زال على <span class="en">StoreKit</span> القديم</td><td>مطفية</td><td>الانتقال لـ <span class="en">StoreKit 2</span> شرط أساسي</td></tr>
+          <tr><td>ما تبون تبيعون للمجموعات أبداً</td><td>-</td><td>أطفوها من <span class="en">Purchase Options</span>، ويبقى الاشتراك متاح للأفراد</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>التعديل في App Store Connect من: <span class="en">Apps › Monetization › Subscriptions › Purchase Options</span>، ويحتاج صلاحية <span class="en">Account Holder</span> أو <span class="en">Admin</span> أو <span class="en">App Manager</span>. وانتبهوا: لو أطفيتوها بعد ما انباعت مقاعد، الاشتراكات الحالية تستمر لين يلغيها المشتري، بس ما ينضاف لها مقاعد جديدة.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>قبل وبعد</h2>
+      <p>قبل: كل مقعد بنفس السعر. بعد: شرائح. هذا مثال Apple في جلسة WWDC26 لاشتراك شهري بـ 19.99 دولار، وحسبة فريق من 50 شخص:</p>
+<pre>Band 1   seats 1–20    $19.99 × 20 = $399.80
+Band 2   seats 21–40   $13.99 × 20 = $279.80
+Band 3   seats 41+     $10.99 × 10 = $109.90
+-------------------------------------------
+Total (50 seats)                   $789.50
+Average per seat                   $15.79   (~21% below $19.99)</pre>
+      <p>المقاعد تتعبّى من الشريحة الأغلى أول. وما فيه حاسبة جاهزة من Apple للمجموع، فلو بتعرضون السعر الكلي في واجهتكم، احسبوه شريحة شريحة مثل فوق.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>قائمة الفحص هالأسبوع</h2>
+      <ul class="check">
+        <li><span><b>افتحوا App Store Connect:</b> شوفوا حالة <span class="en">Purchase Options</span> لكل اشتراك. أغلبكم مفعّلة عنده من غير ما يدري.</span></li>
+        <li><span><b>منطق الصلاحيات:</b> كل عضو ياخذ <span class="en">transaction</span> خاصة فيه، فتأكدوا إن السيرفر يعطيه الصلاحية مثل أي مشترك، وما يفترض إن الاشتراك مربوط بحساب المشتري بس.</span></li>
+        <li><span><b>الأسعار:</b> احسبوا كم بيدفع فريق من 10 وفريق من 50 قبل ما تحطون الشرائح، وخلوا سعر المقعد قريب من سعر موقعكم لو تبيعون هناك.</span></li>
+        <li><span><b>واجهة الشراء:</b> أضيفوا خيار «اشتراك للفريق» واختيار عدد المقاعد، ومرّروا العدد لطلب الشراء في <span class="en">StoreKit 2</span>.</span></li>
+        <li><span><b>التقارير:</b> السعر اللي يوصلكم في عملية الشراء متوسط للمقعد، مو المبلغ الكامل. راجعوا أي <span class="en">dashboard</span> يقرأ حقل سعر واحد.</span></li>
+        <li><span><b>اختبار:</b> جربوا الشراء والدعوة والانضمام في الـ <span class="en">Sandbox</span> قبل ما تعلنون الميزة.</span></li>
+      </ul>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>ميزة ثانية من نفس اليوم: <span class="en">App Replacement</span></h2>
+      <p>في نفس يوم 14 ديسمبر، أعلنت Apple عن ميزة تحل مشكلة قديمة: لو بنيتوا تطبيق جديد بدل القديم، تقدرون تنقلون المستخدمين له. من iOS وiPadOS 27.2، التطبيق الجديد ياخذ أيقونة القديم ومكانه في الشاشة الرئيسية، والمستخدم يحتفظ ببياناته وإعداداته بعد ما يوافق، وبعدها النظام يحذف القديم تلقائياً.</p>
+      <p>الشروط: التطبيقين على نفس حساب المطور، ولهم نفس الغرض الأساسي، والتطبيق الجديد ياخذ <span class="en">entitlement</span> خاص تطلبونه من Apple. وجربوا الرحلة كاملة في TestFlight قبل النشر.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>خطأ شائع</h2>
+      <div class="mf">
+        <div class="myth"><small>الاعتقاد</small><b>«المجموعة جددت، يعني ما خسرنا العميل.»</b></div>
+        <div class="fact"><small>الواقع</small>المشتري يقدر يزيد المقاعد أي وقت، بس التقليل يصير عند التجديد. يعني فريق من 20 مقعد جدد بـ 12 خسّركم 40% من دخله بدون أي إلغاء ينسجّل. راقبوا المقاعد الفاضية والأعضاء النشطين في كل مجموعة، لأنها أول إشارة إن التقليص جاي.</div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>سؤال اليوم</h2>
+      <p class="question">مين في مستخدميكم الحاليين يدفع عن غيره أو يتمنى يقدر؟ وهل تطبيقكم فيه شي يخلّي الفريق يستخدمه سوا، أو بس أفراد تحت فاتورة وحدة؟</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block sources">
+      <h2>المصادر</h2>
+      <ol>
+        <li><a href="https://developer.apple.com/news/scale-subscriptions-with-group-purchases">Apple Developer: Scale your subscriptions with Group Purchases</a></li>
+        <li><a href="https://developer.apple.com/videos/play/wwdc2026/391/">WWDC26: Offer subscriptions to groups and organizations</a></li>
+        <li><a href="https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-purchase-options-for-auto-renewable-subscriptions">App Store Connect Help: Manage purchase options for auto-renewable subscriptions</a></li>
+        <li><a href="https://developer.apple.com/news/migrate-users-with-app-replacement">Apple Developer: Migrate your current users to a new app with App Replacement</a></li>
+        <li><a href="https://ppc.land/one-pays-up-to-99-join-app-store-subscriptions-now-sell-by-the-seat/">PPC Land: One pays, up to 99 join</a></li>
+        <li><a href="https://churnkey.co/blog/app-store-group-purchases">Churnkey: App Store group purchases and churn</a></li>
+      </ol>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <div class="tags"><span>تطوير التطبيقات</span><span>iOS</span><span>StoreKit</span><span>الاشتراكات</span></div>
+      <p class="signoff">نشوفكم بكرة مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>
