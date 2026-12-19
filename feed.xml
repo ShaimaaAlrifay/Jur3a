@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #51: دقيقة تقطع النفَس</title>
+    <link>https://jur3a.shhhhh.me/issues/051</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/051.html</guid>
+    <pubDate>Sun, 20 Dec 2026 05:00:00 +0000</pubDate>
+    <category>الصحة البدنية</category>
+    <description>دفعات قصيرة من الحركة القوية وسط يومكم، مثل طلوع الدرج بسرعة، ارتبطت في دراسة جديدة بخطر خرف أقل بكثير حتى عند اللي ما يتمرنون.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #50: الماوس صار له صاحب ثاني</title>
     <link>https://jur3a.shhhhh.me/issues/050</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/050.html</guid>
@@ -266,15 +275,6 @@
     <category>خلاصة التقنية</category>
     <description>أسبوع اكتشف فيه agent ثغرة خطيرة في Java خلال ساعة، ودخلت Anthropic البورصة، ونزل سهم Nvidia رغم أرباحها القياسية.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #21: بن على المدرّجات</title>
-    <link>https://jur3a.shhhhh.me/issues/021</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/021.html</guid>
-    <pubDate>Fri, 20 Nov 2026 05:00:00 +0000</pubDate>
-    <category>تراث سعودي</category>
-    <description>كيف حوّل فلاحين جبال جازان الصخر إلى مزارع بن من 300 سنة، وليش سجّلت اليونسكو معرفتهم كتراث إنساني.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
