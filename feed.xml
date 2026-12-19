@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #50: الماوس صار له صاحب ثاني</title>
+    <link>https://jur3a.shhhhh.me/issues/050</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/050.html</guid>
+    <pubDate>Sat, 19 Dec 2026 05:00:00 +0000</pubDate>
+    <category>خلاصة التقنية</category>
+    <description>OpenAI تطلق أداة تتحكم في أجهزتكم بالكلام، وGoogle تدفع مليار دولار بسبب الأطفال، وDatabricks تجمع 4 مليار في أسبوع مزدحم بالأخبار.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #49: اشتراك واحد، مقاعد كثيرة</title>
     <link>https://jur3a.shhhhh.me/issues/049</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/049.html</guid>
@@ -266,15 +275,6 @@
     <category>تراث سعودي</category>
     <description>كيف حوّل فلاحين جبال جازان الصخر إلى مزارع بن من 300 سنة، وليش سجّلت اليونسكو معرفتهم كتراث إنساني.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #20: أوفى من السموأل</title>
-    <link>https://jur3a.shhhhh.me/issues/020</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/020.html</guid>
-    <pubDate>Thu, 19 Nov 2026 05:00:00 +0000</pubDate>
-    <category>قصص وأدب عربي</category>
-    <description>حكاية حصن في تيماء صار صاحبه مَثَلاً في الوفاء من أيام الجاهلية، ووش تعلمنا اليوم عن الوعود اللي نعطيها في الشغل.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/literature.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
