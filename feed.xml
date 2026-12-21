@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #52: تمهّلوا عند الحلو</title>
+    <link>https://jur3a.shhhhh.me/issues/052</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/052.html</guid>
+    <pubDate>Mon, 21 Dec 2026 05:00:00 +0000</pubDate>
+    <category>الصحة النفسية</category>
+    <description>مهارة بسيطة اسمها التذوّق تخلي اللحظات الحلوة الصغيرة تعيش معكم أطول، و20 تجربة علمية تقول إن أثرها حقيقي.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/mental.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #51: دقيقة تقطع النفَس</title>
     <link>https://jur3a.shhhhh.me/issues/051</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/051.html</guid>
@@ -266,15 +275,6 @@
     <category>هندسة البرمجيات</category>
     <description>دراسة من Google تكشف إن التعليقات القديمة في الكود تشتّت الـ agents وترفع استهلاكهم 77%، وهذي طريقة بسيطة تخلّون فيها كودكم أنظف وأرخص.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/engineering.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #22: ثغرة بـ200 دولار</title>
-    <link>https://jur3a.shhhhh.me/issues/022</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/022.html</guid>
-    <pubDate>Sat, 21 Nov 2026 05:00:00 +0000</pubDate>
-    <category>خلاصة التقنية</category>
-    <description>أسبوع اكتشف فيه agent ثغرة خطيرة في Java خلال ساعة، ودخلت Anthropic البورصة، ونزل سهم Nvidia رغم أرباحها القياسية.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
