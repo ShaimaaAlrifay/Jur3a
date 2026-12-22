@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #53: «لا» أخف مما تتوقعون</title>
+    <link>https://jur3a.shhhhh.me/issues/053</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/053.html</guid>
+    <pubDate>Tue, 22 Dec 2026 05:00:00 +0000</pubDate>
+    <category>المهارات الناعمة</category>
+    <description>الأبحاث تقول إن رفضكم للدعوات والطلبات يزعّل الناس أقل بكثير مما تتخيلون، وهذي طريقة تقولون فيها «لا» بوضوح وبدون ما تخسرون أحد.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/soft-skills.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #52: تمهّلوا عند الحلو</title>
     <link>https://jur3a.shhhhh.me/issues/052</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/052.html</guid>
@@ -266,15 +275,6 @@
     <category>ريادة الأعمال</category>
     <description>ليش أنجح الشركات الناشئة بدأت بشغل يدوي ما يكبر، وكيف تطبقون نفس الفكرة مع أول عملائكم هالأسبوع.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/startups.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #23: TODO منسية، فاتورة حقيقية</title>
-    <link>https://jur3a.shhhhh.me/issues/023</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/023.html</guid>
-    <pubDate>Sun, 22 Nov 2026 05:00:00 +0000</pubDate>
-    <category>هندسة البرمجيات</category>
-    <description>دراسة من Google تكشف إن التعليقات القديمة في الكود تشتّت الـ agents وترفع استهلاكهم 77%، وهذي طريقة بسيطة تخلّون فيها كودكم أنظف وأرخص.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/engineering.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
