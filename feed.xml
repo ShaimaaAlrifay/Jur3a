@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #56: الإبل تعرف صوت صاحبها</title>
+    <link>https://jur3a.shhhhh.me/issues/056</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/056.html</guid>
+    <pubDate>Fri, 25 Dec 2026 05:00:00 +0000</pubDate>
+    <category>تراث سعودي</category>
+    <description>حداء الإبل لغة بين الراعي وقطيعه من أيام الجاهلية، واليوم صار تراث إنساني مسجّل في اليونسكو.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #55: لا تشعلون الدخان على الفاضي</title>
     <link>https://jur3a.shhhhh.me/issues/055</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/055.html</guid>
@@ -266,15 +275,6 @@
     <category>الصحة البدنية</category>
     <description>دراسة على أكثر من 19 ألف شخص لقت إن 5 دقايق مشي بين فترات الجلوس تخفف التعب وتحسّن المزاج، ومعها خطة أسبوع تبدؤونها من بكرة.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #26: تطبيقكم صار يحتاج هوية</title>
-    <link>https://jur3a.shhhhh.me/issues/026</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/026.html</guid>
-    <pubDate>Wed, 25 Nov 2026 05:00:00 +0000</pubDate>
-    <category>تطوير التطبيقات</category>
-    <description>Android بدأ يشترط توثيق هوية المطورين قبل تثبيت تطبيقاتهم، وهذا اللي لازم تجهزونه قبل ما يوصل التطبيق العالمي في 2027.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/apps.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
