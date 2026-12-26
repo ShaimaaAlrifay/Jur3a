@@ -1,0 +1,98 @@
+    <div class="block">
+      <p class="opener">صباح الخير ☕ هالأسبوع عرفنا كم يكلف هجوم إلكتروني يشتغل فيه الذكاء الاصطناعي لحاله قرابة 5 أيام على 25 مؤسسة مالية: حوالي 30 دولار. أقل من عشاكم الليلة. وبنفس الأسبوع، ناس رجعوا للورق، وأسهم Xerox تضاعفت.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>قصة الأسبوع: Microsoft قرأت محادثات المهاجمين مع الـ <span class="en">agents</span> حقتهم، والفاتورة كانت 30 دولار تقريباً.</li>
+          <li>Cloudflare: طلبات الاستجابة للهجمات زادت 3,000% من بداية ديسمبر، والكونغرس مرّر قانون رقائق بالإجماع وTrump متردد.</li>
+          <li>تحت: خطوات عملية تحمون فيها بيئات الاختبار اللي صارت الهدف الأول.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>قصة الأسبوع</h2>
+      <p><b>محادثات المهاجمين مكشوفة.</b> يوم 23 ديسمبر نشرت Microsoft إنها لقت مئات السيرفرات المفتوحة اللي يملكها مهاجمين، وعليها أدوات اسمها <span class="en">agentic offensive frameworks</span>، يعني أطر هجوم تشغّلها <span class="en">agents</span>. وفي بعضها كانت المحادثات بين المشغّل والـ <span class="en">agent</span> محفوظة، فقدر الباحثين يشوفون الهجوم من داخل.</p>
+      <p><b>الفاتورة.</b> سيرفر واحد يشغّل أداة <span class="en">CyberStrikeAI</span> سوّى أكثر من 17,000 طلب للنموذج في أقل من 5 أيام، واستهلك قرابة 1.6 مليار <span class="en">token</span>، واستهدف 25 عنوان لمؤسسات مالية حول العالم. التكلفة المقدّرة؟ حوالي 30 دولار، لأن قرابة 95% من المدخلات كانت مخزّنة مسبقاً (<span class="en">cached</span>).</p>
+      <p><b>ليش يهمكم؟</b> لما تصير المحاولة بهالرخص، المهاجم ما يهمه يفشل. يجرّب ويغلط ويرجع يجرّب. ونصيحة Microsoft في تقرير ثاني نشرته يوم 21 ديسمبر واضحة: لا تعتبرون المحاولة المحجوبة نهاية القصة، اعتبروها علامة إن المهاجم بيدوّر طريق ثاني.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>أهم الأخبار</h2>
+      <ol class="news">
+        <li><div><h3>Cloudflare: قفزة 3,000% في طلبات النجدة</h3><p>فريق الاستجابة للحوادث عندهم (<span class="en">REACT</span>) يقول إن الطلبات زادت 3,000% من 1 ديسمبر، والسبب مهاجمين يربطون <span class="en">agents</span> مستقلة في هجماتهم. الهدف المفضّل: بيئات الاختبار والتطوير وروابط المعاينة، لأن حمايتها أضعف من بيئة الإنتاج. وفي حالة وحدة، <span class="en">token</span> للقراءة فقط سحب أكثر من 28 جيجا في حوالي 10 ساعات.</p></div></li>
+        <li><div><h3>قانون الرقائق بالإجماع، وTrump: «نشوف»</h3><p>مجلس الشيوخ مرّر حزمة <span class="en">Export Controls Modernization Act</span> بالإجماع يوم 20 ديسمبر، ومجلس النواب لحقه يوم 21 بنتيجة 331 مقابل 0. الحزمة تشدد تصدير رقائق الذكاء الاصطناعي ومعدات تصنيعها للصين. Trump ما التزم بالتوقيع، وقال لـ WSJ إنه قلقان إن القانون ينزّل أسهم شركات الرقائق، والصين لوّحت بإجراءات مضادة.</p></div></li>
+        <li><div><h3>الخوف من الهجمات رجّع الورق</h3><p>بعد تقرير WSJ يوم 18 ديسمبر عن مدراء يطلبون من فرقهم يطبعون السجلات المهمة، ارتفع سهم Xerox حوالي 111% في 5 جلسات لين 22 ديسمبر، مع إن الشركة ما أعلنت أي شي. وKodak ارتفعت فوق 40% من يوم ما أعلنت رجوعها لتصنيع الميكروفيلم في 8 ديسمبر.</p></div></li>
+        <li><div><h3>ماسح Anthropic للمصادر المفتوحة: أول النتائج</h3><p>من إطلاقه في أكتوبر لين 15 ديسمبر، أرسل <span class="en">OSS Scanner</span> قرابة 85,077 بلاغ ثغرة، والمطوّرين أصلحوا 21,337 منها (25%). وفي الثغرات العالية والحرجة النسبة 36%، ومتوسط الإصلاح 4.7 يوم. Anthropic نفسها تنبّه إن المشاريع اللي اشتركت أصلاً متحمسة أكثر من غيرها للإصلاح.</p></div></li>
+        <li><div><h3>METR اختبرت رقابة Anthropic على الـ <span class="en">agents</span></h3><p>جهة التقييم المستقلة صمّمت 861 محاولة لتشغيل <span class="en">agent</span> بدون رقابة داخل الشركة. الفلاتر الآلية وقّفت 15% بس، ووصلت 17 حالة للمراجعين البشر وما انتبهوا لولا وحدة. وAnthropic قالت إنها بتغيّر نظام المراجعة وتعزل أوزان نماذجها الأكثر حساسية.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>طبّقوها اليوم</h2>
+      <ul class="check">
+        <li><span><b>اعرفوا كل اللي عندكم:</b> سوّوا قائمة بكل <span class="en">domain</span> و<span class="en">subdomain</span> و<span class="en">API</span> مفتوح على الإنترنت، حتى القديم اللي نسيتوه.</span></li>
+        <li><span><b>بيئة الاختبار مو أقل أهمية:</b> روابط المعاينة وبيئات <span class="en">staging</span> تحتاج نفس حماية الإنتاج، أو حطوها خلف تسجيل دخول.</span></li>
+        <li><span><b>حدّوا الطلبات حسب الـ <span class="en">token</span>:</b> مو حسب عنوان الـ IP بس، خصوصاً على روابط التصدير والقراءة الكثيرة.</span></li>
+        <li><span><b>اسحبوا المفاتيح القديمة:</b> أي <span class="en">token</span> ما له استخدام واضح، ألغوه اليوم. المهاجم في قصة Cloudflare قضى 10 ساعات بمفتاح ما أحد ألغاه.</span></li>
+      </ul>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>مقال يستاهل وقتكم</h2>
+      <div class="box fill">
+        <span class="cap">Cloudflare Blog</span>
+        <p><b><span class="en">Lessons from the front lines: Defending against AI-powered cyber attacks</span></b></p>
+        <p>حالات حقيقية مجهولة الهوية من فريق الاستجابة: <span class="en">agent</span> يغيّر طريقه خلال ثانية لما ينحجب، وآخر يربط ثغرات منطقية بسيطة ويسحب 7,156 مستند في 24 ساعة. أفضل شي فيه إنه يوريكم وين المهاجم يدوّر أول، وهذا بالضبط المكان اللي تبدؤون فيه الحماية.</p>
+        <p><a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/">اقرأوا المقال ←</a></p>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>رقم الأسبوع</h2>
+      <div class="bignum">
+        <span class="n">~30$</span>
+        <p>التكلفة المقدّرة لتشغيل هجوم بالذكاء الاصطناعي قرابة 5 أيام على 25 مؤسسة مالية، حسب Microsoft. منها حوالي 5 دولار بس للمدخلات المخزّنة.</p>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>سؤال الأسبوع</h2>
+      <p class="question">لو انقطع كل شي رقمي عندكم بكرة، وش الورقة الوحدة اللي تتمنون إنكم طابعينها اليوم؟</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block sources">
+      <h2>المصادر</h2>
+      <ol>
+        <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal">Microsoft Security: Behind the prompts, what agentic attackers' own conversations reveal</a></li>
+        <li><a href="https://microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks">Microsoft Security: Beyond ARTEX, what CyberStrikeAI teaches defenders</a></li>
+        <li><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/">TechCrunch: Cloudflare reports 3,000% jump in cyberattack response calls</a></li>
+        <li><a href="https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/">Cloudflare: Defending against AI-powered cyber attacks</a></li>
+        <li><a href="https://rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature">Roll Call: Chips export package cleared for Trump's signature</a></li>
+        <li><a href="https://abc7.com/story/see-trump-noncommittal-signing-chip-export-control-bill-congress-passed-unanimously/20189097/">ABC7: Trump noncommittal on signing chip export control bill</a></li>
+        <li><a href="https://stockanalysis.com/news/xerox-kodak-surge-cyberattack-paper-microfilm/">Stock Analysis: Xerox shares more than double as AI cyberattack fears revive paper</a></li>
+        <li><a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html">The Hacker News: Anthropic OSS Scanner early results</a></li>
+        <li><a href="https://thenextweb.com/news/metr-anthropic-report-861-staged-rogue-ai-attacks">The Next Web: METR finds staff flagged none of 861 staged rogue AI attacks</a></li>
+      </ol>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <div class="tags"><span>خلاصة التقنية</span><span>أمن</span><span>AI Agents</span><span>رقائق</span><span>Microsoft</span></div>
+      <p class="signoff">نشوفكم بكرة مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>

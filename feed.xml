@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #57: هجوم بـ30 دولار</title>
+    <link>https://jur3a.shhhhh.me/issues/057</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/057.html</guid>
+    <pubDate>Sat, 26 Dec 2026 05:00:00 +0000</pubDate>
+    <category>خلاصة التقنية</category>
+    <description>هجمات الذكاء الاصطناعي صارت أرخص من عشاكم، وهذا أسبوع عرفنا فيه كم تكلف، ووين تضرب، وليش ناس رجعوا يطبعون أوراقهم.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #56: الإبل تعرف صوت صاحبها</title>
     <link>https://jur3a.shhhhh.me/issues/056</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/056.html</guid>
@@ -266,15 +275,6 @@
     <category>الصحة النفسية</category>
     <description>ليش القسوة على النفس ما تحفّزنا مثل ما نظن، وتمرين 5 دقايق يعلّمكم تكلمون نفسكم بلطف وقت الغلط.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/mental.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #27: قوموا كل ساعة</title>
-    <link>https://jur3a.shhhhh.me/issues/027</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/027.html</guid>
-    <pubDate>Thu, 26 Nov 2026 05:00:00 +0000</pubDate>
-    <category>الصحة البدنية</category>
-    <description>دراسة على أكثر من 19 ألف شخص لقت إن 5 دقايق مشي بين فترات الجلوس تخفف التعب وتحسّن المزاج، ومعها خطة أسبوع تبدؤونها من بكرة.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
