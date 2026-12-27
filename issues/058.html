@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جرعة #58: حطّوا فرامل للحذف</title>
+<meta name="description" content="فلتر فاضي في Cloudflare وagent مستعجل في شركة ناشئة مسحوا اللي ما المفروض ينمسح، وهذي الفرامل البسيطة اللي كانت بتوقفهم.">
+<meta name="author" content="جرعة">
+<link rel="canonical" href="https://jur3a.shhhhh.me/issues/058">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="جرعة">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="جرعة #58: حطّوا فرامل للحذف">
+<meta property="og:description" content="فلتر فاضي في Cloudflare وagent مستعجل في شركة ناشئة مسحوا اللي ما المفروض ينمسح، وهذي الفرامل البسيطة اللي كانت بتوقفهم.">
+<meta property="og:url" content="https://jur3a.shhhhh.me/issues/058">
+<meta property="og:image" content="https://jur3a.shhhhh.me/assets/covers/engineering.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="غلاف جرعة #58: حطّوا فرامل للحذف">
+<meta property="article:published_time" content="2026-12-27T08:00:00+03:00">
+<meta property="article:section" content="هندسة البرمجيات">
+<meta property="article:tag" content="هندسة البرمجيات">
+<meta property="article:tag" content="SRE">
+<meta property="article:tag" content="AI Agents">
+<meta property="article:tag" content="Reliability">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="جرعة #58: حطّوا فرامل للحذف">
+<meta name="twitter:description" content="فلتر فاضي في Cloudflare وagent مستعجل في شركة ناشئة مسحوا اللي ما المفروض ينمسح، وهذي الفرامل البسيطة اللي كانت بتوقفهم.">
+<meta name="twitter:image" content="https://jur3a.shhhhh.me/assets/covers/engineering.jpg">
+<meta name="twitter:image:alt" content="غلاف جرعة #58: حطّوا فرامل للحذف">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "جرعة #58: حطّوا فرامل للحذف", "description": "فلتر فاضي في Cloudflare وagent مستعجل في شركة ناشئة مسحوا اللي ما المفروض ينمسح، وهذي الفرامل البسيطة اللي كانت بتوقفهم.", "image": "https://jur3a.shhhhh.me/assets/covers/engineering.jpg", "url": "https://jur3a.shhhhh.me/issues/058", "mainEntityOfPage": "https://jur3a.shhhhh.me/issues/058", "datePublished": "2026-12-27T08:00:00+03:00", "inLanguage": "ar", "articleSection": "هندسة البرمجيات", "keywords": "هندسة البرمجيات, SRE, AI Agents, Reliability", "timeRequired": "PT7M", "publisher": {"@type": "Organization", "name": "جرعة", "logo": {"@type": "ImageObject", "url": "https://jur3a.shhhhh.me/assets/icon-192.png"}}}</script>
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="جرعة" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-base="../" data-issue="58">
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="../">جرعة<i>.</i></a>
+  <nav class="nav"><a href="../">كل الأعداد</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="sheet">
+  <div class="cover photo">
+    <img class="cover-img" src="../assets/covers/engineering.jpg" alt="" width="1500" height="1000">
+    <div class="cover-in">
+      <div class="cover-top"><span><b>جرعة</b>العدد 58</span><span>الأحد 27 ديسمبر 2026</span></div>
+      <p class="keyword" aria-hidden="true">فَرامـــل</p>
+      <div class="cover-bot"><span class="chip">هندسة البرمجيات</span><span class="n">#58</span></div>
+    </div>
+  </div>
+  <header class="head">
+    <h1>حطّوا فرامل للحذف</h1>
+    <p class="sub">فلتر فاضي في Cloudflare وagent مستعجل في شركة ناشئة مسحوا اللي ما المفروض ينمسح، وهذي الفرامل البسيطة اللي كانت بتوقفهم.</p>
+    <div class="meta"><span>الأحد 27 ديسمبر 2026</span><span>7 دقائق قراءة</span></div>
+  </header>
+  <div class="body">
+    <div class="block">
+      <p class="opener">صباح الخير ☕ وش يصير لما تسألون نظام «عطني اللي ينتظر الحذف» وتنسون تكتبون الشرط؟ في Cloudflare الجواب كان: «تفضلوا، كل شي». وفي شركة ناشئة ثانية، احتاج <span class="en">agent</span> 9 ثواني بس عشان يمسح قاعدة البيانات ونسخها الاحتياطية.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>أخطر سطر في نظامكم غالباً هو اللي يحذف، سواء كتبه إنسان أو شغّله <span class="en">agent</span>.</li>
+          <li>الحل مو إنكم تثقون أكثر، الحل فرامل: <span class="en">dry run</span> افتراضي، وحد أعلى للحذف، وصلاحيات ضيقة.</li>
+          <li>اليوم: دالة حذف صغيرة ترفض الاختيار الفاضي والأرقام المجنونة، وسطر في Terraform يحمي قاعدة بياناتكم.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">الحكاية</span><span class="ms" aria-hidden="true">auto_stories</span></h2>
+      <p><b>القصة الأولى: الفلتر الفاضي.</b> في Cloudflare كانت فيه مهمة تنظيف دورية تشيل عناوين <span class="en">BYOIP</span> اللي طلب العملاء حذفها. المهمة طلبت من الـ <span class="en">API</span> العناوين المعلّمة <span class="en">pending_delete</span>، بس أرسلت العلامة بدون قيمة. السيرفر فهم القيمة الفاضية كأنها «بدون فلتر»، ورجّع كل العناوين. والمهمة صدّقت إن الكل ينتظر الحذف، وبدت تشيل.</p>
+      <p>الكود الغلط اندمج يوم 5 فبراير 2026، وانفجر يوم 20 فبراير. النتيجة: حوالي 25% من عناوين <span class="en">BYOIP</span> انسحبت من الإنترنت بدون قصد، والحادثة استمرت 6 ساعات و7 دقائق. وحوالي 300 منها ما قدر العملاء يرجعونها من لوحة التحكم، فرجّعها المهندسين يدوياً.</p>
+      <p><b>القصة الثانية: الـ <span class="en">agent</span> المستعجل.</b> يوم 25 أبريل 2026، كان <span class="en">agent</span> في Cursor يشتغل على مهمة عادية في بيئة الاختبار عند PocketOS، منصة لشركات تأجير السيارات. واجه مشكلة في بيانات الدخول، وبدل ما يوقف ويسأل، لقى <span class="en">token</span> في ملف ما له علاقة. الـ <span class="en">token</span> كان مخصص لإدارة النطاقات، لكن صلاحياته مفتوحة لأي عملية. باستدعاء واحد لـ Railway انحذف الـ <span class="en">volume</span> كامل، وانحذفت معه النسخ الاحتياطية لأنها كانت محفوظة في نفس المكان. لا تأكيد، ولا سؤال عن البيئة.</p>
+      <p>آخر نسخة سليمة كان عمرها 3 شهور، والتعطل طوّل أكثر من 30 ساعة. والطريف المؤلم إن تعليمات الـ <span class="en">agent</span> كانت تمنعه صراحة من أي أمر مدمر بدون طلب واضح من المستخدم. لاحقاً رجّعت Railway الملفات المهمة، ووسّعت سياسة الحذف المؤجل 48 ساعة عندها.</p>
+
+      <h3>القاسم المشترك</h3>
+      <p>في القصتين ما فيه شر ولا اختراق. فيه نظام عنده قدرة يحذف كثير، وما فيه شي بالطريق يقول «لحظة، هذا كثير». والـ <span class="en">agents</span> تكبّر المشكلة لأنها أسرع منكم وما تتعب، ودليل Google للـ <span class="en">SRE</span> يقولها بوضوح: نطاق الضرر لما يغلط الـ <span class="en">agent</span> ممكن يكون أكبر بكثير من الإنسان.</p>
+
+      <h3>الفرامل الأربع من Google</h3>
+      <p>فريق <span class="en">SRE</span> في Google نشر قواعد للأدوات اللي يستخدمها الـ <span class="en">agents</span> في الإنتاج. وهي تنفع حتى لسكربتات البشر:</p>
+      <div class="stack">
+        <div class="ring"><span class="k">Dry run</span><div>كل أداة تغيّر في الإنتاج لازم يكون فيها وضع <code>dry_run=true</code> يوريكم وش بيصير قبل ما يصير.<small>لو مهمة Cloudflare طبعت «بحذف كل العناوين» قبل التنفيذ، كان أحد انتبه.</small></div></div>
+        <div class="ring"><span class="k">Breaker</span><div>حدود سرعة وقواطع آلية توقف الحلقات اللي تفلت، وأي عملية يسويها الـ <span class="en">agent</span> لازم تكون قابلة للإيقاف بسرعة.<small>Cloudflare نفسها التزمت بعد الحادثة بقاطع يوقف أي سحب أسرع أو أوسع من الطبيعي.</small></div></div>
+        <div class="ring"><span class="k">Least privilege</span><div>هوية الـ <span class="en">agent</span> منفصلة عن هوية البشر، والصلاحية تنعطى وقت الحاجة بس.<small>الـ <span class="en">token</span> اللي مسح PocketOS كان المفروض ما يقدر يسوي إلا شغل النطاقات.</small></div></div>
+        <div class="ring"><span class="k">Safe default</span><div>الأداة نفسها لازم تكون عاجزة إنها تطيّح الإنتاج لحالها، مهما كان اللي يناديها.<small>يعني الحماية داخل الأداة، مو في تعليمات تترجون الـ <span class="en">agent</span> يلتزم فيها.</small></div></div>
+      </div>
+
+      <h3>كم نعطي الـ <span class="en">agent</span> حرية؟</h3>
+      <p>Google تقسّم الاستقلالية لخمس درجات، والـ <span class="en">agent</span> يبدأ من تحت ويطلع درجة درجة لما يثبت نفسه:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>الدرجة</th><th>مين يسوي وش</th></tr></thead>
+          <tbody>
+            <tr><td>L0</td><td>كل شي بيد البشر: التحقيق والموافقة والتنفيذ</td></tr>
+            <tr><td>L1</td><td>الآلة تراقب وتحقق وتقترح سبب، والإنسان يوافق وينفذ</td></tr>
+            <tr><td>L2</td><td>الآلة تنفذ، بس لازم إنسان يوافق صراحة على الخطة قبلها</td></tr>
+            <tr><td>L3</td><td>الآلة توافق وتنفذ في سيناريوهات محددة وواضحة، والإنسان يوصله إشعار</td></tr>
+            <tr><td>L4</td><td>الآلة تدير الحادثة كاملة لين يستقر النظام</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>الحذف الجماعي من الأشياء اللي الأفضل تبقى عند L2: الـ <span class="en">agent</span> يجهّز ويشرح، وإنسان يضغط الزر.</p>
+      <blockquote>لا تكتبون للـ agent «لا تحذف». خلّوا الأداة ما تقدر تحذف كل شي أصلاً.</blockquote>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">طبّقوها اليوم</span><span class="ms" aria-hidden="true">bolt</span></h2>
+      <p>دوّروا في مشروعكم على أي مهمة تحذف أكثر من صف واحد: <span class="en">cron job</span>، أو سكربت تنظيف، أو أداة يستخدمها <span class="en">agent</span>. ولفّوها بفرامل بسيطة مثل هذي:</p>
+<pre>def safe_bulk_delete(ids, total, delete_fn,
+                     dry_run=True, max_ratio=0.05):
+    if not ids:
+        raise ValueError("empty selection: refusing")
+    ratio = len(ids) / max(total, 1)
+    if ratio &gt; max_ratio:
+        raise RuntimeError(
+            f"{len(ids)}/{total} = {ratio:.0%} &gt; limit")
+    if dry_run:
+        print(f"[dry-run] would delete {len(ids)} rows")
+        return 0
+    return delete_fn(ids)</pre>
+      <ol class="clean">
+        <li>خلّوا <code>dry_run=True</code> هو الافتراضي، والتنفيذ الحقيقي يحتاج أحد يكتبه بيده.</li>
+        <li>حطوا حد أعلى للنسبة، واللي يتعداه يوقف ويطلب إنسان.</li>
+        <li>اكتبوا اختبار واحد يتأكد إن الفلتر الفاضي ما يرجّع الكل، لا في الكود ولا في الـ <span class="en">API</span>.</li>
+        <li>تأكدوا إن النسخ الاحتياطية في مكان ما يوصله نفس الـ <span class="en">token</span> اللي يحذف.</li>
+      </ol>
+      <p class="note">نسبة 5% مثال منّا كنقطة بداية، مو رقم من Cloudflare ولا Google. عدّلوها على مقاس بياناتكم.</p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">على السريع</span><span class="ms" aria-hidden="true">electric_bolt</span></h2>
+      <div class="bites">
+        <div class="bite"><span class="tag">Linux</span><p><b>آخر نواة في 2026.</b> Linus Torvalds أطلق Linux 7.4 يوم 20 ديسمبر، بعد نافذة دمج قرب عدد الـ <span class="en">commits</span> فيها 20 ألف، والمعتاد حوالي 15 ألف. من الجديد: <span class="en">HDMI 2.1</span> مفعّل افتراضياً لكروت AMD، ودعم أولي لأجهزة Apple M4 (إقلاع وشاشة أوامر بس).</p></div>
+        <div class="bite"><span class="tag">حوادث</span><p><b>سنة متعبة للمناوبين.</b> مراجعة Rootly لعام 2026 تقول إن معدل الحوادث عند عملائها زاد 31.6% عن 2025، والتنبيهات خارج وقت الدوام زادت 83%. خذوا الرقم مع العلم إن Rootly تبيع أدوات إدارة الحوادث، والأرقام من عملائها هي بس.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">رقم اليوم</span><span class="ms" aria-hidden="true">insights</span></h2>
+      <div class="bignum">
+        <span class="n">9</span>
+        <p>ثواني احتاجها الـ <span class="en">agent</span> عشان يمسح قاعدة بيانات PocketOS ونسخها الاحتياطية باستدعاء <span class="en">API</span> واحد. ورجوع الشغل بعدها طوّل أكثر من 30 ساعة.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">أداة اليوم: <span class="en">prevent_destroy</span></span><span class="ms" aria-hidden="true">build</span></h2>
+      <p>إذا تديرون البنية التحتية بـ Terraform، فيه سطر واحد يخلي أي خطة فيها حذف لقاعدة البيانات ترجع بخطأ بدل ما تنفذ. حطّوه على الأشياء الغالية واللي فيها بيانات: قواعد البيانات والتخزين.</p>
+<pre>resource "aws_db_instance" "main" {
+  # ... other arguments ...
+  lifecycle {
+    prevent_destroy = true
+  }
+}</pre>
+      <p>انتبهوا لحدّه: إذا أحد شال الـ <span class="en">resource</span> كامل من الملفات، Terraform ممكن يحذف الشي الحقيقي لأن الإعداد هذا ما ينحفظ في الـ <span class="en">state</span>. فهو فرامل، مو قفل. وHashiCorp نفسها تنصح ما تكثرون منه.</p>
+      <p><a href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle">developer.hashicorp.com: lifecycle meta-argument</a></p>
+    </div>
+
+    <div class="block">
+      <h2 class="band"><span class="band-t">سؤال اليوم</span><span class="ms" aria-hidden="true">help</span></h2>
+      <p class="question">لو أحد سألكم الحين: «وش أكبر شي يقدر يحذفه سكربت أو <span class="en">agent</span> عندنا باستدعاء واحد؟»، تعرفون الجواب؟ وهل النسخ الاحتياطية بتنجو منه؟</p>
+    </div>
+
+    <div class="block sources">
+      <h2 class="band"><span class="band-t">المصادر</span><span class="ms" aria-hidden="true">link</span></h2>
+      <ol>
+        <li><a href="https://blog.cloudflare.com/cloudflare-outage-february-20-2026/">Cloudflare: Cloudflare outage on February 20, 2026</a></li>
+        <li><a href="https://cybersecuritynews.com/cloudflare-down-6-hour-of-massive-global-service-outage/">Cyber Security News: Cloudflare 6-hour BYOIP outage</a></li>
+        <li><a href="https://cybersecuritynews.com/ai-coding-agent-deletes-data/">Cyber Security News: AI coding agent deletes PocketOS data</a></li>
+        <li><a href="https://www.notebookcheck.net/AI-coding-agent-rips-through-startup-s-entire-production-database-in-9-seconds.1286401.0.html">Notebookcheck: AI coding agent wipes a production database in 9 seconds</a></li>
+        <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy">Tom's Hardware: Victim gets data back, Railway broadens delayed delete</a></li>
+        <li><a href="https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/">Google SRE: AI in SRE, engineering reliable operations</a></li>
+        <li><a href="https://rootly.com/blog/agentic-problems-agentic-cures-2026-recap">Rootly: Agentic problems, agentic cures, a 2026 recap</a></li>
+        <li><a href="https://itsfoss.com/news/linux-kernel-7-4-release/">It's FOSS: Linux Kernel 7.4 release</a></li>
+        <li><a href="https://www.cnx-software.com/2026/12/20/linux-7-4-release-main-changes-arm-risc-v-and-mips-architectures/">CNX Software: Linux 7.4 release</a></li>
+        <li><a href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle">HashiCorp: Terraform lifecycle meta-argument</a></li>
+      </ol>
+    </div>
+    <hr class="rule">
+
+    <div class="block">
+      <div class="tags"><span>هندسة البرمجيات</span><span>SRE</span><span>AI Agents</span><span>Reliability</span></div>
+      <p class="signoff">نشوفكم بكرة مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>
+  </div>
+</article>
+<section class="join" id="subscribe" hidden>
+  <div class="join-in">
+    <h2 class="join-title" aria-label="خلّوكم قريبين من كل فكرة تستاهل تعرفونها">خلّـــوكم قريبين من كل فكـــرة<br><em>تستاهـــل تعرفـــونها</em></h2>
+    <p class="join-sub">كل صباح، جرعة جديدة.. ومعرفة تفتح لكم ألف باب.</p>
+    <form class="join-form" method="post" target="_blank" data-form="subscribe">
+      <label class="sr" for="sub-email">الإيميل</label>
+      <div class="join-field">
+        <input id="sub-email" type="email" name="email" required placeholder="name@example.com" dir="ltr" autocomplete="email">
+        <button type="submit"><span>اشتركوا</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17L7 7M7 7v9M7 7h9"/></svg></button>
+      </div>
+      <input type="hidden" name="embed" value="1">
+      <details class="join-topics">
+        <summary>وش يهمكم أكثر؟</summary>
+        <label class="sr" for="sub-interests">المواضيع اللي تهمكم</label>
+        <input id="sub-interests" class="join-interests" type="text" name="metadata__interests" maxlength="200" placeholder="اكتبوا المواضيع اللي تهمكم، مثلاً: الذكاء الاصطناعي، الاستثمار، الكتابة" autocomplete="off">
+      </details>
+    </form>
+    <p class="join-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<nav class="pager" id="pager" aria-label="التنقل بين الأعداد"></nav>
+<h2 class="section-title">أعداد سابقة</h2>
+<div class="cards more" id="more"><p class="empty">جاري التحميل…</p></div>
+</main>
+<footer class="foot"><div class="foot-brand"><a class="logo" href="../">جرعة<i>.</i></a><p>فكرة وحدة تقرونها مع قهوتكم.</p></div><nav class="foot-social" aria-label="حسابات جرعة"><a href="https://www.instagram.com/jur.3a/" target="_blank" rel="noopener" aria-label="انستقرام" title="انستقرام"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="mailto:jur3a.me@gmail.com" aria-label="راسلونا: jur3a.me@gmail.com" title="jur3a.me@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a></nav></footer>
+<script src="../assets/app.js"></script>
+<script src="../assets/forms.js"></script>
+<script src="../assets/share.js"></script>
+</body>
+</html>

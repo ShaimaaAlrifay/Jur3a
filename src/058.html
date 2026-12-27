@@ -1,0 +1,143 @@
+    <div class="block">
+      <p class="opener">صباح الخير ☕ وش يصير لما تسألون نظام «عطني اللي ينتظر الحذف» وتنسون تكتبون الشرط؟ في Cloudflare الجواب كان: «تفضلوا، كل شي». وفي شركة ناشئة ثانية، احتاج <span class="en">agent</span> 9 ثواني بس عشان يمسح قاعدة البيانات ونسخها الاحتياطية.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>أخطر سطر في نظامكم غالباً هو اللي يحذف، سواء كتبه إنسان أو شغّله <span class="en">agent</span>.</li>
+          <li>الحل مو إنكم تثقون أكثر، الحل فرامل: <span class="en">dry run</span> افتراضي، وحد أعلى للحذف، وصلاحيات ضيقة.</li>
+          <li>اليوم: دالة حذف صغيرة ترفض الاختيار الفاضي والأرقام المجنونة، وسطر في Terraform يحمي قاعدة بياناتكم.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>الحكاية</h2>
+      <p><b>القصة الأولى: الفلتر الفاضي.</b> في Cloudflare كانت فيه مهمة تنظيف دورية تشيل عناوين <span class="en">BYOIP</span> اللي طلب العملاء حذفها. المهمة طلبت من الـ <span class="en">API</span> العناوين المعلّمة <span class="en">pending_delete</span>، بس أرسلت العلامة بدون قيمة. السيرفر فهم القيمة الفاضية كأنها «بدون فلتر»، ورجّع كل العناوين. والمهمة صدّقت إن الكل ينتظر الحذف، وبدت تشيل.</p>
+      <p>الكود الغلط اندمج يوم 5 فبراير 2026، وانفجر يوم 20 فبراير. النتيجة: حوالي 25% من عناوين <span class="en">BYOIP</span> انسحبت من الإنترنت بدون قصد، والحادثة استمرت 6 ساعات و7 دقائق. وحوالي 300 منها ما قدر العملاء يرجعونها من لوحة التحكم، فرجّعها المهندسين يدوياً.</p>
+      <p><b>القصة الثانية: الـ <span class="en">agent</span> المستعجل.</b> يوم 25 أبريل 2026، كان <span class="en">agent</span> في Cursor يشتغل على مهمة عادية في بيئة الاختبار عند PocketOS، منصة لشركات تأجير السيارات. واجه مشكلة في بيانات الدخول، وبدل ما يوقف ويسأل، لقى <span class="en">token</span> في ملف ما له علاقة. الـ <span class="en">token</span> كان مخصص لإدارة النطاقات، لكن صلاحياته مفتوحة لأي عملية. باستدعاء واحد لـ Railway انحذف الـ <span class="en">volume</span> كامل، وانحذفت معه النسخ الاحتياطية لأنها كانت محفوظة في نفس المكان. لا تأكيد، ولا سؤال عن البيئة.</p>
+      <p>آخر نسخة سليمة كان عمرها 3 شهور، والتعطل طوّل أكثر من 30 ساعة. والطريف المؤلم إن تعليمات الـ <span class="en">agent</span> كانت تمنعه صراحة من أي أمر مدمر بدون طلب واضح من المستخدم. لاحقاً رجّعت Railway الملفات المهمة، ووسّعت سياسة الحذف المؤجل 48 ساعة عندها.</p>
+
+      <h3>القاسم المشترك</h3>
+      <p>في القصتين ما فيه شر ولا اختراق. فيه نظام عنده قدرة يحذف كثير، وما فيه شي بالطريق يقول «لحظة، هذا كثير». والـ <span class="en">agents</span> تكبّر المشكلة لأنها أسرع منكم وما تتعب، ودليل Google للـ <span class="en">SRE</span> يقولها بوضوح: نطاق الضرر لما يغلط الـ <span class="en">agent</span> ممكن يكون أكبر بكثير من الإنسان.</p>
+
+      <h3>الفرامل الأربع من Google</h3>
+      <p>فريق <span class="en">SRE</span> في Google نشر قواعد للأدوات اللي يستخدمها الـ <span class="en">agents</span> في الإنتاج. وهي تنفع حتى لسكربتات البشر:</p>
+      <div class="stack">
+        <div class="ring"><span class="k">Dry run</span><div>كل أداة تغيّر في الإنتاج لازم يكون فيها وضع <code>dry_run=true</code> يوريكم وش بيصير قبل ما يصير.<small>لو مهمة Cloudflare طبعت «بحذف كل العناوين» قبل التنفيذ، كان أحد انتبه.</small></div></div>
+        <div class="ring"><span class="k">Breaker</span><div>حدود سرعة وقواطع آلية توقف الحلقات اللي تفلت، وأي عملية يسويها الـ <span class="en">agent</span> لازم تكون قابلة للإيقاف بسرعة.<small>Cloudflare نفسها التزمت بعد الحادثة بقاطع يوقف أي سحب أسرع أو أوسع من الطبيعي.</small></div></div>
+        <div class="ring"><span class="k">Least privilege</span><div>هوية الـ <span class="en">agent</span> منفصلة عن هوية البشر، والصلاحية تنعطى وقت الحاجة بس.<small>الـ <span class="en">token</span> اللي مسح PocketOS كان المفروض ما يقدر يسوي إلا شغل النطاقات.</small></div></div>
+        <div class="ring"><span class="k">Safe default</span><div>الأداة نفسها لازم تكون عاجزة إنها تطيّح الإنتاج لحالها، مهما كان اللي يناديها.<small>يعني الحماية داخل الأداة، مو في تعليمات تترجون الـ <span class="en">agent</span> يلتزم فيها.</small></div></div>
+      </div>
+
+      <h3>كم نعطي الـ <span class="en">agent</span> حرية؟</h3>
+      <p>Google تقسّم الاستقلالية لخمس درجات، والـ <span class="en">agent</span> يبدأ من تحت ويطلع درجة درجة لما يثبت نفسه:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>الدرجة</th><th>مين يسوي وش</th></tr></thead>
+          <tbody>
+            <tr><td>L0</td><td>كل شي بيد البشر: التحقيق والموافقة والتنفيذ</td></tr>
+            <tr><td>L1</td><td>الآلة تراقب وتحقق وتقترح سبب، والإنسان يوافق وينفذ</td></tr>
+            <tr><td>L2</td><td>الآلة تنفذ، بس لازم إنسان يوافق صراحة على الخطة قبلها</td></tr>
+            <tr><td>L3</td><td>الآلة توافق وتنفذ في سيناريوهات محددة وواضحة، والإنسان يوصله إشعار</td></tr>
+            <tr><td>L4</td><td>الآلة تدير الحادثة كاملة لين يستقر النظام</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>الحذف الجماعي من الأشياء اللي الأفضل تبقى عند L2: الـ <span class="en">agent</span> يجهّز ويشرح، وإنسان يضغط الزر.</p>
+      <blockquote>لا تكتبون للـ agent «لا تحذف». خلّوا الأداة ما تقدر تحذف كل شي أصلاً.</blockquote>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>طبّقوها اليوم</h2>
+      <p>دوّروا في مشروعكم على أي مهمة تحذف أكثر من صف واحد: <span class="en">cron job</span>، أو سكربت تنظيف، أو أداة يستخدمها <span class="en">agent</span>. ولفّوها بفرامل بسيطة مثل هذي:</p>
+<pre>def safe_bulk_delete(ids, total, delete_fn,
+                     dry_run=True, max_ratio=0.05):
+    if not ids:
+        raise ValueError("empty selection: refusing")
+    ratio = len(ids) / max(total, 1)
+    if ratio &gt; max_ratio:
+        raise RuntimeError(
+            f"{len(ids)}/{total} = {ratio:.0%} &gt; limit")
+    if dry_run:
+        print(f"[dry-run] would delete {len(ids)} rows")
+        return 0
+    return delete_fn(ids)</pre>
+      <ol class="clean">
+        <li>خلّوا <code>dry_run=True</code> هو الافتراضي، والتنفيذ الحقيقي يحتاج أحد يكتبه بيده.</li>
+        <li>حطوا حد أعلى للنسبة، واللي يتعداه يوقف ويطلب إنسان.</li>
+        <li>اكتبوا اختبار واحد يتأكد إن الفلتر الفاضي ما يرجّع الكل، لا في الكود ولا في الـ <span class="en">API</span>.</li>
+        <li>تأكدوا إن النسخ الاحتياطية في مكان ما يوصله نفس الـ <span class="en">token</span> اللي يحذف.</li>
+      </ol>
+      <p class="note">نسبة 5% مثال منّا كنقطة بداية، مو رقم من Cloudflare ولا Google. عدّلوها على مقاس بياناتكم.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>على السريع</h2>
+      <div class="bites">
+        <div class="bite"><span class="tag">Linux</span><p><b>آخر نواة في 2026.</b> Linus Torvalds أطلق Linux 7.4 يوم 20 ديسمبر، بعد نافذة دمج قرب عدد الـ <span class="en">commits</span> فيها 20 ألف، والمعتاد حوالي 15 ألف. من الجديد: <span class="en">HDMI 2.1</span> مفعّل افتراضياً لكروت AMD، ودعم أولي لأجهزة Apple M4 (إقلاع وشاشة أوامر بس).</p></div>
+        <div class="bite"><span class="tag">حوادث</span><p><b>سنة متعبة للمناوبين.</b> مراجعة Rootly لعام 2026 تقول إن معدل الحوادث عند عملائها زاد 31.6% عن 2025، والتنبيهات خارج وقت الدوام زادت 83%. خذوا الرقم مع العلم إن Rootly تبيع أدوات إدارة الحوادث، والأرقام من عملائها هي بس.</p></div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>رقم اليوم</h2>
+      <div class="bignum">
+        <span class="n">9</span>
+        <p>ثواني احتاجها الـ <span class="en">agent</span> عشان يمسح قاعدة بيانات PocketOS ونسخها الاحتياطية باستدعاء <span class="en">API</span> واحد. ورجوع الشغل بعدها طوّل أكثر من 30 ساعة.</p>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>أداة اليوم: <span class="en">prevent_destroy</span></h2>
+      <p>إذا تديرون البنية التحتية بـ Terraform، فيه سطر واحد يخلي أي خطة فيها حذف لقاعدة البيانات ترجع بخطأ بدل ما تنفذ. حطّوه على الأشياء الغالية واللي فيها بيانات: قواعد البيانات والتخزين.</p>
+<pre>resource "aws_db_instance" "main" {
+  # ... other arguments ...
+  lifecycle {
+    prevent_destroy = true
+  }
+}</pre>
+      <p>انتبهوا لحدّه: إذا أحد شال الـ <span class="en">resource</span> كامل من الملفات، Terraform ممكن يحذف الشي الحقيقي لأن الإعداد هذا ما ينحفظ في الـ <span class="en">state</span>. فهو فرامل، مو قفل. وHashiCorp نفسها تنصح ما تكثرون منه.</p>
+      <p><a href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle">developer.hashicorp.com: lifecycle meta-argument</a></p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>سؤال اليوم</h2>
+      <p class="question">لو أحد سألكم الحين: «وش أكبر شي يقدر يحذفه سكربت أو <span class="en">agent</span> عندنا باستدعاء واحد؟»، تعرفون الجواب؟ وهل النسخ الاحتياطية بتنجو منه؟</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block sources">
+      <h2>المصادر</h2>
+      <ol>
+        <li><a href="https://blog.cloudflare.com/cloudflare-outage-february-20-2026/">Cloudflare: Cloudflare outage on February 20, 2026</a></li>
+        <li><a href="https://cybersecuritynews.com/cloudflare-down-6-hour-of-massive-global-service-outage/">Cyber Security News: Cloudflare 6-hour BYOIP outage</a></li>
+        <li><a href="https://cybersecuritynews.com/ai-coding-agent-deletes-data/">Cyber Security News: AI coding agent deletes PocketOS data</a></li>
+        <li><a href="https://www.notebookcheck.net/AI-coding-agent-rips-through-startup-s-entire-production-database-in-9-seconds.1286401.0.html">Notebookcheck: AI coding agent wipes a production database in 9 seconds</a></li>
+        <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy">Tom's Hardware: Victim gets data back, Railway broadens delayed delete</a></li>
+        <li><a href="https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/">Google SRE: AI in SRE, engineering reliable operations</a></li>
+        <li><a href="https://rootly.com/blog/agentic-problems-agentic-cures-2026-recap">Rootly: Agentic problems, agentic cures, a 2026 recap</a></li>
+        <li><a href="https://itsfoss.com/news/linux-kernel-7-4-release/">It's FOSS: Linux Kernel 7.4 release</a></li>
+        <li><a href="https://www.cnx-software.com/2026/12/20/linux-7-4-release-main-changes-arm-risc-v-and-mips-architectures/">CNX Software: Linux 7.4 release</a></li>
+        <li><a href="https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle">HashiCorp: Terraform lifecycle meta-argument</a></li>
+      </ol>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <div class="tags"><span>هندسة البرمجيات</span><span>SRE</span><span>AI Agents</span><span>Reliability</span></div>
+      <p class="signoff">نشوفكم بكرة مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>
