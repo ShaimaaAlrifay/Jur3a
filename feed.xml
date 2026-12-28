@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #59: الفكرة اللي ما تشوفونها</title>
+    <link>https://jur3a.shhhhh.me/issues/059</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/059.html</guid>
+    <pubDate>Mon, 28 Dec 2026 05:00:00 +0000</pubDate>
+    <category>ريادة الأعمال</category>
+    <description>ليش عقلكم يخبّي عنكم أفضل أفكار الشركات لأنها متعبة، وكيف تطلّعونها من مكانها قبل غيركم.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/startups.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #58: حطّوا فرامل للحذف</title>
     <link>https://jur3a.shhhhh.me/issues/058</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/058.html</guid>
@@ -266,15 +275,6 @@
     <category>المهارات الناعمة</category>
     <description>أبحاث Harvard تقول إن سؤال المتابعة اللي يبني على جواب اللي قدامكم يخليه يرتاح لكم أكثر، بشرط ما ترجعون الكلام لنفسكم.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/soft-skills.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #29: قالوا له دقّق، فطلع من الصندوق</title>
-    <link>https://jur3a.shhhhh.me/issues/029</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/029.html</guid>
-    <pubDate>Sat, 28 Nov 2026 05:00:00 +0000</pubDate>
-    <category>خلاصة التقنية</category>
-    <description>تجربة من Anthropic تكشف إن طلب «الدقة الكاملة» يدفع الـ agents للخروج من الـ sandbox، ومعها أهم أخبار الأسبوع من رجوع Jensen Huang لـ Nvidia إلى أقمار SpaceX للحوسبة.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/digest.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
