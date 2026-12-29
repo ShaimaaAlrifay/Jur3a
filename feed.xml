@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #60: جرّبوا الباب قبل ما تبنون البيت</title>
+    <link>https://jur3a.shhhhh.me/issues/060</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/060.html</guid>
+    <pubDate>Tue, 29 Dec 2026 05:00:00 +0000</pubDate>
+    <category>إدارة المنتجات</category>
+    <description>زر صغير لميزة ما انبنت بعد يكشف لكم إذا الناس تبيها فعلاً، قبل ما تصرفون شهور في بنائها.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/product.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #59: الفكرة اللي ما تشوفونها</title>
     <link>https://jur3a.shhhhh.me/issues/059</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/059.html</guid>
@@ -266,15 +275,6 @@
     <category>التسويق</category>
     <description>الجمعة البيضاء كسرت توقعات Adobe، والزيارات اللي تجي من مساعدات الذكاء الاصطناعي صارت تشتري أكثر من غيرها، وهذا اللي لازم تغيّرونه في صفحاتكم.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/marketing.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #30: السؤال الثاني هو اللي يفرق</title>
-    <link>https://jur3a.shhhhh.me/issues/030</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/030.html</guid>
-    <pubDate>Sun, 29 Nov 2026 05:00:00 +0000</pubDate>
-    <category>المهارات الناعمة</category>
-    <description>أبحاث Harvard تقول إن سؤال المتابعة اللي يبني على جواب اللي قدامكم يخليه يرتاح لكم أكثر، بشرط ما ترجعون الكلام لنفسكم.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/soft-skills.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
