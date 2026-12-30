@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #61: اطلبوا الرقم، مو الدفتر كله</title>
+    <link>https://jur3a.shhhhh.me/issues/061</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/061.html</guid>
+    <pubDate>Wed, 30 Dec 2026 05:00:00 +0000</pubDate>
+    <category>تطوير التطبيقات</category>
+    <description>من 27 يناير، تطبيقات Android 17 اللي تقرأ جهات الاتصال كاملة لازم تبرر ذلك لـ Google Play، والبديل منتقي من النظام يعطيكم بس الأشخاص اللي يختارهم المستخدم.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/apps.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #60: جرّبوا الباب قبل ما تبنون البيت</title>
     <link>https://jur3a.shhhhh.me/issues/060</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/060.html</guid>
@@ -266,15 +275,6 @@
     <category>قصص وأدب عربي</category>
     <description>قصة المهندس اللي بنى قصر الخورنق وانرمى من فوقه، ووش تعلّمنا عن الإتقان والتقدير والسر اللي يشيله شخص واحد.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/literature.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #31: زبونكم صار يسأل الذكاء الاصطناعي أول</title>
-    <link>https://jur3a.shhhhh.me/issues/031</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/031.html</guid>
-    <pubDate>Mon, 30 Nov 2026 05:00:00 +0000</pubDate>
-    <category>التسويق</category>
-    <description>الجمعة البيضاء كسرت توقعات Adobe، والزيارات اللي تجي من مساعدات الذكاء الاصطناعي صارت تشتري أكثر من غيرها، وهذا اللي لازم تغيّرونه في صفحاتكم.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/marketing.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

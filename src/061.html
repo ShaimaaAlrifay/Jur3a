@@ -1,0 +1,132 @@
+    <div class="block">
+      <p class="opener">صباح الخير ☕ تطبيق يبي يرسل دعوة لصديق واحد، فيطلب يقرأ كل جهات الاتصال في الجوال. هالعادة القديمة عليها موعد: بعد 4 أسابيع، 27 يناير، Google Play بيطلب منكم تبررونها.</p>
+      <div class="tldr">
+        <strong>الزبدة</strong>
+        <ul class="clean">
+          <li>سياسة <span class="en">Contacts Permission</span> تصير إلزامية في 27 يناير 2027 على التطبيقات اللي تستهدف Android 17 (<span class="en">API 37</span>) وتطلب <code>READ_CONTACTS</code>.</li>
+          <li>البديل: <span class="en">Contact Picker</span> من النظام. المستخدم يختار الأسماء بنفسه، وتطبيقكم ياخذ بس الحقول اللي طلبها.</li>
+          <li>اليوم: هل أنتم معنيين؟ وكيف تنتقلون بكود قليل، وقائمة فحص قبل الموعد.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>وش صار؟</h2>
+      <p>في مارس 2026 أعلنت Google عن <b>منتقي جهات الاتصال</b> (<span class="en">Contact Picker</span>) في Android 17، بنفس فكرة منتقي الصور: واجهة من النظام فيها بحث واختيار متعدد، والمستخدم يقرر مين يشارك. وفي 15 أبريل أعلنت Play السياسة اللي تربط الاثنين ببعض، ومن سبتمبر صار Play Console يطلب نموذج تصريح من التطبيقات اللي فيها <code>READ_CONTACTS</code>.</p>
+      <p><b>القاعدة باختصار:</b> لو تطبيقكم يستهدف <span class="en">API 37</span> أو أعلى، ما يحق له يطلب <code>READ_CONTACTS</code> إلا إذا كان المنتقي ما يكفي لوظيفته الأساسية. والتطبيقات اللي تستخدم جهات الاتصال بس عشان مشاركة ملف، أو دعوة شخص، أو اختيار شخص تحولون له فلوس، غالباً ما تحتاج الصلاحية أصلاً.</p>
+      <p><b>ونفس اليوم:</b> سياسة الموقع بعد تصير إلزامية. تطبيقات Android 17 لازم تستخدم <b>زر الموقع</b> للطلبات اللي تصير مرة وحدة أو بين فترة وفترة، واللي يبي <code>ACCESS_FINE_LOCATION</code> بشكل دائم يعبّي تصريح يشرح ليش الموقع التقريبي أو الزر ما يكفون.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>الأرقام</h2>
+      <div class="bites">
+        <div class="bite"><span class="tag">📅 27 يناير</span><p>موعد الالتزام الإلزامي لسياستي جهات الاتصال والموقع. وفيه تمديد تلقائي 30 يوم تطلبونه بنفسكم من Play Console.</p></div>
+        <div class="bite"><span class="tag">🤖 API 37</span><p>السياسة تشمل بس التطبيقات اللي تستهدف Android 17 أو أعلى. والمنتقي نفسه ما ينزل على الإصدارات الأقدم.</p></div>
+        <div class="bite"><span class="tag">👥 100</span><p>أقصى عدد أشخاص يقدر المستخدم يختارهم في المرة الوحدة، والافتراضي 50. لو طلبتوا أكثر من 100 يطلع لكم <code>IllegalArgumentException</code>.</p></div>
+        <div class="bite"><span class="tag">✍️ أغسطس 2027</span><p>الموجة الثانية: سياسة <span class="en">Manage Contacts</span> لصلاحية الكتابة، وتشمل التطبيقات اللي تستهدف <span class="en">API 38</span>.</p></div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>وين أنتم بالضبط؟</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>وش تسوون بجهات الاتصال؟</th><th>الحكم المتوقع</th><th>الخطوة الحين</th></tr></thead>
+          <tbody>
+          <tr><td>دعوة صديق، مشاركة ملف، اختيار شخص تحولون له</td><td>الصلاحية غالباً ما تنقبل</td><td>انتقلوا للمنتقي واحذفوا <code>READ_CONTACTS</code></td></tr>
+          <tr><td>منتقي مخصص بنيتوه بأنفسكم</td><td>ما يعتبر سبب كافي</td><td>استبدلوه بمنتقي النظام</td></tr>
+          <tr><td>إيجاد الأصدقاء من السيرفر، نسخ احتياطي، لوحة مفاتيح وإكمال تلقائي</td><td>من الاستخدامات اللي Google تعتبرها مقبولة</td><td>عبّوا التصريح واشرحوا ليش المنتقي ما يكفي</td></tr>
+          <tr><td>تطبيق اتصال أو رسائل أو إدارة جهات أو <span class="en">CRM</span></td><td>من الفئات الموجودة في نموذج التصريح</td><td>عبّوا التصريح، وخلّوا الوصف مطابق للميزة الظاهرة للمستخدم</td></tr>
+          <tr><td>تطبيق إدارة أجهزة خاص أو للمؤسسات</td><td>مستثنى</td><td>ما عليكم شي</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>التصريح سؤالين: أي ميزة تظهر للمستخدم تحتاج الصلاحية، وليش المنتقي ما يكفيها. والتطبيقات اللي تنقبل مراجعتها تكمل باستخدام الصلاحية عادي.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>قبل وبعد</h2>
+      <p>قبل: صلاحية في الـ <span class="en">Manifest</span>، ونافذة طلب إذن، وقراءة الدفتر كامل. بعد: نية وحدة (<span class="en">Intent</span>) تطلب فيها الحقول اللي تحتاجونها بس، مأخوذة من مثال Google الرسمي:</p>
+<pre>- &lt;uses-permission android:name="android.permission.READ_CONTACTS"/&gt;
+
++ val fields = arrayListOf(Phone.CONTENT_ITEM_TYPE)
++ val intent = Intent(ACTION_PICK_CONTACTS).apply {
++     putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
++     putExtra(EXTRA_PICK_CONTACTS_SELECTION_LIMIT, 5)
++     putStringArrayListExtra(
++         EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS, fields)
++ }
++ pickContact.launch(intent)
+
+// النتيجة: Session URI واحد تقرونه بـ contentResolver.query(...)</pre>
+      <p>الـ <span class="en">URI</span> اللي يرجع يعطي وصول <b>مؤقت</b>، وما يقبل <code>selection</code> أو <code>selectionArgs</code> (لو حطيتوها يطلع خطأ). ولو بتحتاجون البيانات بعدين، احفظوها على طول.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>قائمة الفحص قبل 27 يناير</h2>
+      <ul class="check">
+        <li><span><b>ابحثوا عن الصلاحية:</b> دوّروا على <code>READ_CONTACTS</code> في الـ <span class="en">Manifest</span> النهائي بعد الدمج، مو بس ملفكم. أحياناً تدخل من <span class="en">SDK</span> خارجي.</span></li>
+        <li><span><b>اعرفوا هدفكم:</b> لو <code>targetSdk</code> أقل من 37، السياسة ما تشملكم الحين، لكنها بتشملكم يوم ترفعونه. خططوا للانتقال معه.</span></li>
+        <li><span><b>اطلبوا أقل شي:</b> لو الميزة رسالة SMS، اطلبوا رقم الجوال بس. المنتقي يخفي تلقائياً الأشخاص اللي ما عندهم الحقل المطلوب.</span></li>
+        <li><span><b>الأجهزة القديمة:</b> المنتقي ما ينزل على أقل من Android 17، فخلّوا مسار <code>ACTION_PICK</code> القديم للأجهزة هذي.</span></li>
+        <li><span><b>جربوه بدري:</b> حتى لو تستهدفون أقل من 37، تقدرون تجربون الواجهة الجديدة على جهاز Android 17 بإضافة <code>EXTRA_USE_SYSTEM_CONTACTS_PICKER</code> لنية <code>ACTION_PICK</code>.</span></li>
+        <li><span><b>الموقع بعد:</b> راجعوا كل طلب لـ <code>ACCESS_FINE_LOCATION</code>. لو الطلب لمرة وحدة (أقرب فرع مثلاً)، مكانه زر الموقع.</span></li>
+      </ul>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>أداة اليوم: زر الموقع</h2>
+      <p>عنصر واجهة جديد في Android 17 ينزل كمكتبة Jetpack. المستخدم يضغطه، وتطبيقكم ياخذ موقع دقيق لهالجلسة بس، بدون نوافذ إذن متكررة. تقدرون تغيرون ألوانه وحجمه وشكله، وتختارون نصه من قائمة جاهزة، لكن أيقونة الموقع إجبارية وما تتغير. وعلى Android 16 وأقدم، الزر يرجع لنافذة الإذن المعتادة، يعني كود واحد يمشي على كل الأجهزة.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>خطأ شائع</h2>
+      <div class="mf">
+        <div class="myth"><small>الاعتقاد</small><b>«بنينا منتقي جميل بأنفسنا، يعني نستاهل الصلاحية.»</b></div>
+        <div class="fact"><small>الواقع</small>سياسة Play تقول صراحة إن المنتقي المخصص ما يعتبر سبب كافي. ومنتقي النظام فيه بحث واختيار متعدد، ويعرض جهات ملف العمل والمساحة الخاصة، وهذا شي منتقيكم ما يقدر يوصل له أصلاً.</div>
+      </div>
+      <p class="note">ملاحظة: النظام يشيل بيانات الحسابات من النتائج عشان ما تنستخدم في تتبع المستخدم. لو منطقكم يعتمد على نوع الحساب اللي فيه جهة الاتصال، راجعوه.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <h2>سؤال اليوم</h2>
+      <p class="question">لو المستخدم شاف بالضبط وش يقرأ تطبيقكم من جواله، هل بيقول «منطقي» أو «ليش؟»؟ وكم صلاحية عندكم ما تقدرون تشرحونها في جملة وحدة؟</p>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block sources">
+      <h2>المصادر</h2>
+      <ol>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/16935362?hl=en">Play Console Help: Contacts Permission policy and declaration</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/16558241?hl=en">Play Console Help: Permissions and APIs that access sensitive information</a></li>
+        <li><a href="https://support.google.com/googleplay/android-developer/answer/18100766?hl=en">Play Console Help: Policy announcement, October 29, 2026</a></li>
+        <li><a href="https://developer.android.com/about/versions/17/features/contact-picker">Android Developers: Contact picker (Android 17)</a></li>
+        <li><a href="https://developer.android.com/reference/android/provider/ContactsPickerSessionContract">Android API reference: ContactsPickerSessionContract</a></li>
+        <li><a href="https://developer.android.com/blog/posts/contact-picker-privacy-first-contact-sharing">Android Developers Blog: Contact Picker, privacy-first contact sharing</a></li>
+        <li><a href="https://android-developers.googleblog.com/2026/03/location-privacy.html">Android Developers Blog: Redefining location privacy</a></li>
+      </ol>
+    </div>
+
+    <div class="divider" aria-hidden="true">* * *</div>
+
+    <div class="block">
+      <div class="tags"><span>تطوير التطبيقات</span><span>Android</span><span>الخصوصية</span><span>Google Play</span></div>
+      <p class="signoff">نشوفكم بكرة مع جرعة جديدة. يومكم سعيد 🤍<br><b>جرعة</b></p>
+    </div>
