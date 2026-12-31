@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #62: أيام الراحة مو أيام جلوس</title>
+    <link>https://jur3a.shhhhh.me/issues/062</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/062.html</guid>
+    <pubDate>Thu, 31 Dec 2026 05:00:00 +0000</pubDate>
+    <category>الصحة البدنية</category>
+    <description>دراسة جديدة لقت إن اللي يمشون أكثر خارج النادي استفادوا من نفس تمرين HIIT أضعاف غيرهم، وهذي خطة بسيطة لأيام راحتكم.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/fitness.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #61: اطلبوا الرقم، مو الدفتر كله</title>
     <link>https://jur3a.shhhhh.me/issues/061</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/061.html</guid>
@@ -266,15 +275,6 @@
     <category>تراث سعودي</category>
     <description>كيف صار نسيج المرأة البدوية اللي ينبني منه بيت الشعر تراث عالمي، وليش رجع لقائمة اليونسكو بشريك جديد.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #32: آجرة وحدة تطيّح القصر</title>
-    <link>https://jur3a.shhhhh.me/issues/032</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/032.html</guid>
-    <pubDate>Tue, 01 Dec 2026 05:00:00 +0000</pubDate>
-    <category>قصص وأدب عربي</category>
-    <description>قصة المهندس اللي بنى قصر الخورنق وانرمى من فوقه، ووش تعلّمنا عن الإتقان والتقدير والسر اللي يشيله شخص واحد.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/literature.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
