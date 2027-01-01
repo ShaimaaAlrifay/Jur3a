@@ -7,6 +7,15 @@
   <description>نشرة يومية: كل صباح فكرة وحدة تستاهل وقتكم، تقرأونها في دقايق وتطلعون منها بنظرة جديدة.</description>
   <language>ar</language>
   <item>
+    <title>جرعة #63: هدف السنة منارة، مو امتحان</title>
+    <link>https://jur3a.shhhhh.me/issues/063</link>
+    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/063.html</guid>
+    <pubDate>Fri, 01 Jan 2027 05:00:00 +0000</pubDate>
+    <category>الصحة النفسية</category>
+    <description>دراسة سويدية جديدة تابعت أهداف السنة 12 شهر ولقت إن أغلب الناس ينجحون أكثر مما نتوقع، خصوصاً لما تبدؤون شي جديد بدل ما توقفون شي قديم.</description>
+    <enclosure url="https://jur3a.shhhhh.me/assets/covers/mental.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
     <title>جرعة #62: أيام الراحة مو أيام جلوس</title>
     <link>https://jur3a.shhhhh.me/issues/062</link>
     <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/062.html</guid>
@@ -266,15 +275,6 @@
     <category>هندسة البرمجيات</category>
     <description>Gartner تتوقع إن 70% من فرق البرمجة بتشتغل بالـ evals خلال سنتين، وهذا كيف تبدأون فيها اليوم بعشرين مهمة بس.</description>
     <enclosure url="https://jur3a.shhhhh.me/assets/covers/engineering.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>جرعة #33: السدو: بيت من خيوط</title>
-    <link>https://jur3a.shhhhh.me/issues/033</link>
-    <guid isPermaLink="false">https://jur3a.shhhhh.me/issues/033.html</guid>
-    <pubDate>Wed, 02 Dec 2026 05:00:00 +0000</pubDate>
-    <category>تراث سعودي</category>
-    <description>كيف صار نسيج المرأة البدوية اللي ينبني منه بيت الشعر تراث عالمي، وليش رجع لقائمة اليونسكو بشريك جديد.</description>
-    <enclosure url="https://jur3a.shhhhh.me/assets/covers/heritage.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
